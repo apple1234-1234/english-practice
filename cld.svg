@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 520" width="1200" height="520" role="img" aria-labelledby="svgTitle svgDesc">
+<title id="svgTitle">English Supply Detective 學習系統因果循環圖</title>
+<desc id="svgDesc">R1：練習參與、熟練程度、成功經驗、學習意願形成增強循環。R2：答錯經驗、挫折感、練習迴避、詞彙不熟悉形成增強循環。B1：答錯率增加使適切提示增加，理解程度提高後使答錯率下降，形成平衡循環。</desc>
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fafaf5"/><stop offset="1" stop-color="#eef5f0"/></linearGradient>
+ <linearGradient id="green" x1="0" y1="0" x2="1"><stop stop-color="#e3f5ed"/><stop offset="1" stop-color="#f5fffb"/></linearGradient>
+ <linearGradient id="orange" x1="0" y1="0" x2="1"><stop stop-color="#fff1e2"/><stop offset="1" stop-color="#fffbf6"/></linearGradient>
+ <linearGradient id="blue" x1="0" y1="0" x2="1"><stop stop-color="#e6effe"/><stop offset="1" stop-color="#f7faff"/></linearGradient>
+ <marker id="arrowG" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7" fill="none" stroke="#26927d" stroke-width="1.6"/></marker>
+ <marker id="arrowO" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7" fill="none" stroke="#c7814a" stroke-width="1.6"/></marker>
+ <marker id="arrowB" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7" fill="none" stroke="#4b75be" stroke-width="1.6"/></marker>
+ <filter id="shadow"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#26463e" flood-opacity=".08"/></filter>
+ <style><![CDATA[
+  .heading{font:900 29px 'Microsoft JhengHei',system-ui,sans-serif;fill:#19343b}.sub{font:500 14px 'Microsoft JhengHei',system-ui,sans-serif;fill:#637975}.title{font:800 21px 'Microsoft JhengHei',system-ui,sans-serif;fill:#22383d}.info{font:500 13px 'Microsoft JhengHei',system-ui,sans-serif;fill:#66817b}.node{fill:#fff;stroke-width:1.7}.text{font:700 17px 'Microsoft JhengHei',system-ui,sans-serif;fill:#283c43;text-anchor:middle;dominant-baseline:middle}.s{font:900 17px system-ui;fill:#fff;text-anchor:middle;dominant-baseline:middle}.sign{font:900 16px system-ui;text-anchor:middle;dominant-baseline:middle;fill:#456960}.line{fill:none;stroke-width:3;stroke-linecap:round;stroke-dasharray:7 6;animation:flow 2.5s linear infinite}.slow{animation-duration:3.2s}.badge{font:900 11px system-ui,sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:middle}@keyframes flow{to{stroke-dashoffset:-78}}@media(prefers-reduced-motion:reduce){.line{animation:none}}
+ ]]></style>
+</defs>
+<rect x="0" y="0" width="1200" height="520" rx="24" fill="url(#bg)"/>
+<text x="42" y="54" class="heading">CLD · 學習回饋循環</text>
+<text x="43" y="82" class="sub">在學生答錯時介入適當提示，協助建立更可持續的練習循環。</text>
+
+<g transform="translate(24 122)">
+ <rect width="366" height="335" rx="20" fill="url(#green)" stroke="#bcded0" filter="url(#shadow)"/>
+ <circle cx="31" cy="33" r="17" fill="#248d78"/><text x="31" y="34" class="badge">R1</text>
+ <text x="60" y="40" class="title">成功經驗的增強循環</text>
+ <text x="22" y="69" class="info">更多練習 → 更多成功經驗</text>
+ <g>
+  <rect class="node" x="95" y="91" width="175" height="55" rx="13" stroke="#8dcfba"/><text class="text" x="183" y="119">練習參與</text>
+  <rect class="node" x="192" y="181" width="157" height="55" rx="13" stroke="#8dcfba"/><text class="text" x="270" y="208">辨識熟練度</text>
+  <rect class="node" x="95" y="271" width="175" height="50" rx="13" stroke="#8dcfba"/><text class="text" x="183" y="296">成功經驗</text>
+  <rect class="node" x="17" y="181" width="155" height="55" rx="13" stroke="#8dcfba"/><text class="text" x="94" y="208">學習意願</text>
+  <path class="line" stroke="#26927d" marker-end="url(#arrowG)" d="M271 121 Q325 127 291 180"/><text class="sign" x="333" y="148">+</text>
+  <path class="line slow" stroke="#26927d" marker-end="url(#arrowG)" d="M289 238 Q282 275 270 284"/><text class="sign" x="316" y="264">+</text>
+  <path class="line" stroke="#26927d" marker-end="url(#arrowG)" d="M95 296 Q45 289 65 238"/><text class="sign" x="43" y="269">+</text>
+  <path class="line slow" stroke="#26927d" marker-end="url(#arrowG)" d="M78 180 Q68 125 96 118"/><text class="sign" x="57" y="150">+</text>
+ </g>
+</g>
+
+<g transform="translate(417 122)">
+ <rect width="366" height="335" rx="20" fill="url(#orange)" stroke="#ecd2b8" filter="url(#shadow)"/>
+ <circle cx="31" cy="33" r="17" fill="#c37e46"/><text x="31" y="34" class="badge">R2</text>
+ <text x="60" y="40" class="title">挫折感的增強循環</text>
+ <text x="22" y="69" class="info">錯誤累積可能降低練習意願</text>
+ <rect class="node" x="95" y="91" width="175" height="55" rx="13" stroke="#dfbd9e"/><text class="text" x="183" y="119">答錯經驗</text>
+ <rect class="node" x="192" y="181" width="157" height="55" rx="13" stroke="#dfbd9e"/><text class="text" x="270" y="208">挫折感</text>
+ <rect class="node" x="95" y="271" width="175" height="50" rx="13" stroke="#dfbd9e"/><text class="text" x="183" y="296">練習迴避</text>
+ <rect class="node" x="17" y="181" width="155" height="55" rx="13" stroke="#dfbd9e"/><text class="text" x="94" y="208">詞彙不熟悉</text>
+ <path class="line" stroke="#c7814a" marker-end="url(#arrowO)" d="M271 121 Q325 127 291 180"/><text class="sign" x="333" y="148">+</text>
+ <path class="line slow" stroke="#c7814a" marker-end="url(#arrowO)" d="M289 238 Q282 275 270 284"/><text class="sign" x="316" y="264">+</text>
+ <path class="line" stroke="#c7814a" marker-end="url(#arrowO)" d="M95 296 Q45 289 65 238"/><text class="sign" x="43" y="269">+</text>
+ <path class="line slow" stroke="#c7814a" marker-end="url(#arrowO)" d="M78 180 Q68 125 96 118"/><text class="sign" x="57" y="150">+</text>
+</g>
+
+<g transform="translate(810 122)">
+ <rect width="366" height="335" rx="20" fill="url(#blue)" stroke="#c2d5ef" filter="url(#shadow)"/>
+ <circle cx="31" cy="33" r="17" fill="#4b75be"/><text x="31" y="34" class="badge">B1</text>
+ <text x="60" y="40" class="title">鷹架介入的平衡循環</text>
+ <text x="22" y="69" class="info">提示協助理解，讓後續錯誤下降</text>
+ <rect class="node" x="95" y="98" width="175" height="55" rx="13" stroke="#a3bce3"/><text class="text" x="183" y="125">答錯率</text>
+ <rect class="node" x="187" y="229" width="161" height="56" rx="13" stroke="#a3bce3"/><text class="text" x="268" y="256">適切提示量</text>
+ <rect class="node" x="17" y="229" width="152" height="56" rx="13" stroke="#a3bce3"/><text class="text" x="93" y="256">理解程度</text>
+ <path class="line" stroke="#4b75be" marker-end="url(#arrowB)" d="M257 154 Q335 168 289 229"/><text class="sign" x="328" y="190">+</text>
+ <path class="line slow" stroke="#4b75be" marker-end="url(#arrowB)" d="M187 258 L170 258"/><text class="sign" x="182" y="240">+</text>
+ <path class="line" stroke="#4b75be" marker-end="url(#arrowB)" d="M67 227 Q38 168 111 153"/><text class="sign" x="43" y="187">−</text>
+ <rect x="111" y="311" width="145" height="16" rx="8" fill="#4b75be" opacity=".13"/>
+</g>
+<text x="44" y="488" class="sub">＋ 同方向變化     − 反方向變化     R 增強循環     B 平衡循環</text>
+<text x="1174" y="488" text-anchor="end" class="sub">English Supply Detective · 設計模型，非實證因果結果</text>
+</svg>

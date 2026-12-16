@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#faf8f3" />
+  <meta name="description" content="英文文具小偵探：國小三年級字母、顏色、文具互動遊戲，搭配語音與分層鷹架提示。" />
+  <title>English Supply Detective｜英文文具小偵探</title>
+  <link rel="stylesheet" href="./style.css" />
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="site-header">
+      <a class="brand" href="#home" id="homeLink" aria-label="英文文具小偵探首頁">
+        <span class="brand-mark" aria-hidden="true">✳</span>
+        <span><strong>Supply Detective</strong><small>英文文具小偵探</small></span>
+      </a>
+      <nav class="main-nav" aria-label="主要選單">
+        <button type="button" data-page="home" class="nav-btn active">闖關遊戲</button>
+        <button type="button" data-page="progress" class="nav-btn">我的進步</button>
+        <button type="button" data-page="teacher" class="nav-btn">教師專區</button>
+      </nav>
+      <div class="header-status"><span class="status-dot"></span><span>免登入・可離線遊玩</span></div>
+    </header>
+
+    <main>
+      <section id="homePage" class="page active" aria-labelledby="heroTitle">
+        <div class="hero">
+          <div class="hero-copy">
+            <span class="eyebrow"><span class="tiny-sparkle">✦</span> 英語探險學習室 / GRADE 3</span>
+            <h1 id="heroTitle">一邊玩，<br /><em>一邊學英文！</em></h1>
+            <p>聽英文、找文具、認顏色。答錯也沒關係，小偵探提示會一步一步幫你！</p>
+            <div class="hero-tags"><span>🔊 聽得懂</span><span>🧩 玩得會</span><span>🌱 慢慢進步</span></div>
+          </div>
+          <div class="hero-art" aria-label="彩色文具與偵探主題插畫">
+            <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+            <div class="art-spark art-spark-a">✦</div><div class="art-spark art-spark-b">✧</div>
+            <div class="art-card art-card-a"><span>✏️</span><small>PENCIL</small></div>
+            <div class="art-card art-card-b"><span>📘</span><small>BOOK</small></div>
+            <div class="magnifier"><span>🖊️</span></div>
+            <div class="art-note">Find it! <span>↗</span></div>
+            <div class="art-letter">ABC</div>
+          </div>
+        </div>
+
+        <section class="mode-section" aria-labelledby="modeTitle">
+          <div class="section-heading"><div><span class="eyebrow">CHOOSE YOUR MISSION</span><h2 id="modeTitle">今天想挑戰什麼？</h2></div><span class="muted-note">每次 8 題・答錯有提示</span></div>
+          <div class="mode-grid" id="modeGrid">
+            <button type="button" class="mode-card selected" data-mode="mixed" aria-pressed="true"><span class="mode-emoji" aria-hidden="true">🧭</span><span class="mode-english">ALL MISSIONS</span><strong>全能小偵探</strong><span class="mode-text">字母、文具、顏色都來試試！</span><span class="mode-footer">推薦入門 <span aria-hidden="true">↗</span></span></button>
+            <button type="button" class="mode-card" data-mode="letters" aria-pressed="false"><span class="mode-emoji" aria-hidden="true">🔤</span><span class="mode-english">LETTERS</span><strong>字母挑戰</strong><span class="mode-text">聽一聽，找出 A、B、C、D。</span><span class="mode-footer">基礎關卡 <span aria-hidden="true">↗</span></span></button>
+            <button type="button" class="mode-card" data-mode="stationery" aria-pressed="false"><span class="mode-emoji" aria-hidden="true">✏️</span><span class="mode-english">SCHOOL SUPPLIES</span><strong>文具挑戰</strong><span class="mode-text">找出老師說的英文文具。</span><span class="mode-footer">圖片認詞 <span aria-hidden="true">↗</span></span></button>
+            <button type="button" class="mode-card" data-mode="colors" aria-pressed="false"><span class="mode-emoji" aria-hidden="true">🎨</span><span class="mode-english">COLORS</span><strong>顏色挑戰</strong><span class="mode-text">聽顏色，選出正確色塊。</span><span class="mode-footer">顏色辨識 <span aria-hidden="true">↗</span></span></button>
+            <button type="button" class="mode-card" data-mode="combo" aria-pressed="false"><span class="mode-emoji" aria-hidden="true">🎒</span><span class="mode-english">BONUS MISSION</span><strong>顏色＋文具</strong><span class="mode-text">Find the blue pen! 綜合挑戰。</span><span class="mode-footer">進階任務 <span aria-hidden="true">↗</span></span></button>
+          </div>
+          <div class="start-row"><button id="startBtn" class="primary-button" type="button">開始偵探任務 <span aria-hidden="true">→</span></button><span class="muted-note">不需要帳號，立即開始</span></div>
+        </section>
+        <section class="value-strip" aria-label="遊戲特色"><div><b>01</b><span>清楚的題目與圖片</span></div><div><b>02</b><span>逐步給提示，不怕答錯</span></div><div><b>03</b><span>記錄自己的學習成長</span></div></section>
+      </section>
+
+      <section id="gamePage" class="page" aria-labelledby="gameTitle">
+        <div class="game-top"><button class="text-back" id="exitGame" type="button">← 返回任務選擇</button><span class="round-label" id="roundLabel">MISSION 01</span></div>
+        <div class="game-layout">
+          <div class="game-main">
+            <div class="game-card">
+              <div class="game-progress-top"><span id="questionIndex">第 1 題 / 共 8 題</span><span id="pointsLabel">⭐ 0 / 8</span></div>
+              <div class="progress-track" aria-label="闖關進度"><div class="progress-fill" id="progressFill"></div></div>
+              <div class="prompt-badge" id="categoryBadge">文具挑戰</div>
+              <h2 id="gameTitle">Listen & find!</h2>
+              <p id="chinesePrompt" class="game-subtitle">聽一聽，點選正確答案</p>
+              <div class="audio-actions"><button type="button" id="speakBtn" class="sound-button"><span aria-hidden="true">🔊</span> <span id="speakText">播放英文題目</span></button><button type="button" id="voiceBtn" class="sound-button voice-button">🎙 用英文回答（選用）</button></div><div id="voiceStatus" class="voice-status" aria-live="polite"></div>
+              <div id="choiceGrid" class="choice-grid" aria-label="請選擇答案"></div>
+              <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+              <button id="nextBtn" type="button" class="primary-button next-button" hidden>下一題 <span aria-hidden="true">→</span></button>
+            </div>
+          </div>
+          <aside class="helper-card" aria-labelledby="helperTitle">
+            <div class="helper-mascot" aria-hidden="true">🦉</div>
+            <span class="eyebrow">YOUR STUDY BUDDY</span>
+            <h3 id="helperTitle">小偵探提示站</h3>
+            <p>遇到困難可以先聽一次，再一步一步找線索！</p>
+            <div class="hint-step"><span>1</span> 再聽一次英文</div>
+            <div class="hint-step"><span>2</span> 給你單字線索</div>
+            <div class="hint-step"><span>3</span> 看示範再複習</div>
+            <button type="button" class="secondary-button" id="hintBtn">💡 我需要提示</button>
+            <div id="hintBox" class="hint-box" role="status" aria-live="polite" hidden></div>
+            <div class="helper-divider"></div>
+            <button type="button" class="ghost-button" id="aiHintBtn">✦ 試試 AI 學習教練</button>
+            <p class="helper-fine" id="aiHintStatus">AI 為選用功能，未設定也能正常遊戲。</p>
+          </aside>
+        </div>
+      </section>
+
+      <section id="resultPage" class="page" aria-labelledby="resultTitle">
+        <div class="result-panel"><div class="result-icon">🏅</div><span class="eyebrow">MISSION COMPLETE</span><h2 id="resultTitle">任務完成！</h2><p>每一次嘗試，都是新的進步。</p>
+        <div class="result-numbers"><div><strong id="resultCorrect">0</strong><span>首次答對</span></div><div><strong id="resultAssisted">0</strong><span>在協助下答對</span></div><div><strong id="resultHints">0</strong><span>使用提示次數</span></div></div>
+        <div class="review-box"><strong>下次可以練習</strong><p id="reviewText">你已經完成今日任務！</p></div>
+        <div class="result-actions"><button type="button" class="primary-button" id="againBtn">再玩一次 ↗</button><button type="button" class="secondary-button" id="viewProgressBtn">看看我的進步</button></div></div>
+      </section>
+
+      <section id="progressPage" class="page" aria-labelledby="progressTitle"><div class="inside-heading"><span class="eyebrow">MY LEARNING JOURNEY</span><h1 id="progressTitle">我的進步</h1><p>成績不是全部，更重要的是你願意再試一次。</p></div>
+        <div class="stats-grid"><div class="stat-card"><span>完成題數</span><strong id="totalAnswers">0</strong><small>次作答紀錄</small></div><div class="stat-card"><span>第一次就答對</span><strong id="firstAccuracy">—</strong><small>首次答題正確率</small></div><div class="stat-card"><span>完成任務</span><strong id="sessionCount">0</strong><small>回合</small></div></div>
+        <div class="progress-details"><div class="panel"><h2>我的學習地圖</h2><p class="muted-note">不同任務的首次答題表現</p><div id="categoryStats"></div></div><div class="panel"><h2>複習小提醒</h2><div id="reviewList" class="review-list"></div><button class="secondary-button" type="button" id="practiceWeakBtn">練習需要加強的項目 ↗</button></div></div>
+        <p class="privacy-note">🔒 紀錄只儲存在這台裝置的瀏覽器中，不蒐集姓名、聲音檔案或照片。</p>
+      </section>
+
+      <section id="teacherPage" class="page" aria-labelledby="teacherTitle"><div class="inside-heading"><span class="eyebrow">FOR TEACHERS / PROJECT REPORT</span><h1 id="teacherTitle">教師與專題設計</h1><p>從學生的學習困難出發，讓每個功能都有設計理由。</p></div>
+        <div class="teacher-grid"><article class="panel"><span class="teacher-label">01 / PROBLEM</span><h2>我們想解決什麼？</h2><p>學生可能知道字母、顏色、文具的單字，卻在聽辨與組合任務中混淆。一般答題遊戲只有對或錯，較少依錯誤提供漸進協助。</p><p class="small-fact">此為設計假設，需用前測與課堂觀察確認。</p></article><article class="panel"><span class="teacher-label">02 / THEORY</span><h2>鷹架教學 Scaffolding</h2><p>先讓學生獨立作答；需要時依序提供重聽、線索和示範。答題成功後，再逐步減少提示。</p><p class="small-fact">系統會分開記錄「首次答對」與「提示後答對」。</p></article></div>
+        <article class="panel cld-panel" id="cldPanel"><div class="panel-heading"><div><span class="teacher-label">03 / SYSTEM THINKING</span><h2>CLD 因果循環圖</h2></div><a class="plain-link" href="./cld.svg" target="_blank" rel="noopener">另開 SVG 圖 ↗</a></div><img src="./cld.svg" alt="包含 R1 成功經驗增強、R2 挫折增強，以及 B1 鷹架平衡循環的因果關係圖" class="cld-image"/><p class="small-fact">+ 表示兩個變數同向變動；− 表示反向變動。CLD 為設計假設，不代表已證實因果效果。</p></article>
+        <article class="panel"><div class="panel-heading"><div><span class="teacher-label">04 / DYNAMIC QUESTIONS</span><h2>老師可更換題庫</h2></div><button type="button" class="ghost-button compact" id="downloadBankBtn">下載題庫範本 ↓</button></div><p>除了內建的題庫與即時組合題目，也可上傳自訂 JSON 題庫。上傳後直接在這台裝置使用，不必依賴遠端資料網址。</p><div class="file-row"><label for="bankUpload" class="secondary-button file-label">📁 上傳自訂題庫</label><input id="bankUpload" type="file" accept=".json,application/json"/><button id="resetBankBtn" type="button" class="ghost-button">恢復內建題庫</button></div><div id="bankStatus" class="bank-status" role="status" aria-live="polite">目前使用內建題庫。</div></article>
+        <article class="panel"><span class="teacher-label">05 / AI & EVALUATION</span><h2>AI 技術與評估</h2><p>基礎題目由 JavaScript 判斷對錯，選用的 Gemini AI 後端可針對題目生成簡短學習提示；若未設定 AI，則明確顯示規則提示，不會假裝已使用 AI。</p><p>可評估首次答對率、提示使用次數、提示後修正率與任務完成率。沒有對照組時，不能直接宣稱 App 造成學習成效提升。</p><button type="button" id="clearProgressBtn" class="danger-outline">清除這台裝置的學習紀錄</button></article>
+      </section>
+    </main>
+    <footer class="site-footer"><span>✳ English Supply Detective</span><span>Learn at your own pace · 一點一點學會英文</span><span>Made for Grade 3</span></footer>
+  </div>
+</body>
+</html>

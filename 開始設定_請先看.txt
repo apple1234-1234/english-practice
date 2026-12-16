@@ -1,0 +1,39 @@
+English Supply Detective｜Google 試算表自動蒐集版
+
+這個 ZIP 是完整 GitHub 專案，請「解壓縮」後上傳檔案，不能只上傳 ZIP。
+
+【第一步】更新 GitHub
+開啟 https://github.com/apple1234-1234/english-practice
+將解壓後的 index.html、app.js、style.css、README.md、cld.svg、api/、lib/、gas/ 等上傳並覆蓋原檔。
+
+【第二步】建立 Google Sheet
+到 https://sheets.new 建立試算表。
+試算表 → 擴充功能 → Apps Script → 貼上 gas/Code.gs。
+Apps Script → 專案設定 → Script Properties 設定：
+  SHEET_ID = Google Sheet 網址 /d/ 與 /edit 中間那一串
+  APP_SHARED_SECRET = 隨機且至少 32 字元的密鑰
+  CLASSROOM_ID = grade3
+
+【第三步】部署 Apps Script
+Apps Script → Deploy → New deployment → Web app
+Execute as = Me；Who has access = Anyone（需確認校方允許並做好安全措施）
+點 Deploy → 複製以 /exec 結尾的網址。
+
+【第四步】設定 Vercel
+到 english-practice 對應的 Vercel 專案 → Settings → Environment Variables
+（不是 Environments）建立並選 Production：
+  APPS_SCRIPT_URL = 上一步 /exec 網址
+  APPS_SCRIPT_TOKEN = APP_SHARED_SECRET 相同密鑰
+  CLASSROOM_ID = grade3
+  CLASSROOM_CODE = 老師給學生的 8 字元以上班級代碼
+  TEACHER_ACCESS_CODE = 只有教師知道、至少 12 字元的密碼
+  GEMINI_API_KEY = 可選，啟用 Gemini AI 建議
+設定後重新部署最新版本。
+
+【第五步】測試
+在獲得適當同意後，用兩台裝置填班級代碼、開啟匿名同步，各玩 8 題。
+Google Sheet 應有兩筆匿名紀錄；教師後台輸入教師存取碼，再按「讀取雲端班級統計」。
+
+安全提醒：
+不得公開試算表，任何密碼與 API Key 都不可放在公開 GitHub。
+本專題版使用班級代碼／教師共享密碼，並無完整教師帳號管理、嚴格限流或自動刪除；使用真實學童資料前應經校方資安與隱私審查。

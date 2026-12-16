@@ -42,6 +42,13 @@
         <div class="home-journey"><span><b>①</b> 聽文具</span><span aria-hidden="true">→</span><span><b>②</b> 聽顏色</span><span aria-hidden="true">→</span><span><b>③</b> 組合挑戰</span><span aria-hidden="true">→</span><span><b>④</b> 自動複習</span></div>
         <div class="start-row"><button id="startBtn" class="primary-button" type="button">🚀 Start 開始偵探任務 <span aria-hidden="true">→</span></button></div>
         <p class="start-note">每次 8 題；若有答錯或需要提示，最後會自動安排最多 3 題複習。</p>
+        <section class="cloud-consent" aria-label="匿名班級學習統計設定">
+          <div><strong>☁️ Google 試算表匿名統計（選用）</strong><p>請由教師確認已完成學校／家長的適當同意程序後再開啟。不收姓名、座號、聲音或原始語音內容。</p></div>
+          <label class="sync-checkbox"><input type="checkbox" id="syncConsent" /> 已經學校及家長同意，允許完成遊戲後自動上傳匿名統計</label>
+          <label class="sync-classcode" for="classCodeInput">老師提供的班級代碼</label>
+          <input id="classCodeInput" class="class-input" maxlength="48" autocomplete="off" placeholder="例如老師提供的班級代碼" />
+          <p class="sr-status" id="syncStatus" role="status" aria-live="polite">預設不會上傳任何學習資料。</p>
+        </section>
       </section>
       <section class="value-strip" aria-label="遊戲特色"><div><b>01</b><span>先聽英文，不提前顯示答案</span></div><div><b>02</b><span>答錯有三階段提示</span></div><div><b>03</b><span>記錄真正的首次答對率</span></div></section>
     </section>
@@ -98,16 +105,17 @@
       <div class="inside-heading"><span class="eyebrow">MY LEARNING JOURNEY</span><h1 id="progressTitle">我的進步</h1><p>正式題與複習題分開統計，避免把提示後答對當作首次答對。</p></div>
       <div class="stats-grid"><div class="stat-card"><span>正式題累計</span><strong id="totalAnswers">0</strong><small>題</small></div><div class="stat-card"><span>首次答對率</span><strong id="firstAccuracy">—</strong><small>不含複習題</small></div><div class="stat-card"><span>完成任務</span><strong id="sessionCount">0</strong><small>次</small></div></div>
       <div class="progress-details"><div class="panel"><h2>我的學習地圖</h2><p class="muted-note">分別看文具、顏色與綜合聽辨</p><div id="categoryStats"></div></div><div class="panel"><h2>複習小提醒</h2><div id="reviewList" class="review-list"></div><button type="button" class="secondary-button" id="practiceWeakBtn">練習需要加強的單字 ↗</button></div></div>
-      <div class="record-export"><div><strong>📦 匿名學習紀錄</strong><p>老師若要統整多台裝置，可以讓學生下載匿名統計 JSON，再由教師端匯入。檔案不含姓名、錄音或回答原文。</p></div><button id="exportProgressBtn" class="secondary-button" type="button">下載匿名紀錄 ↓</button></div>
+      <div class="record-export"><div><strong>📦 匿名學習紀錄</strong><p>同意雲端同步並輸入班級代碼後，每次完成遊戲會自動上傳匿名統計。也可手動匯出備份。檔案不含姓名、錄音或回答原文。</p></div><button id="exportProgressBtn" class="secondary-button" type="button">下載匿名紀錄 ↓</button></div>
       <p id="exportStatus" class="sr-status" role="status" aria-live="polite"></p>
-      <p class="privacy-note">🔒 學習紀錄只保存在這台裝置的瀏覽器中，不需登入或輸入姓名。匯出檔案請由老師依學校規範妥善保管。</p>
+      <p class="privacy-note">🔒 本機紀錄仍保存在此裝置；只有開啟匿名同步並使用班級代碼時，才會上傳「單次任務的匿名統計」。語音輸入由瀏覽器供應商處理的風險須另行評估。</p>
     </section>
 
     <section id="teacherPage" class="page" aria-labelledby="teacherTitle">
       <div class="inside-heading"><span class="eyebrow">FOR TEACHERS / PROJECT REPORT</span><h1 id="teacherTitle">教師後台與教學設計</h1><p>從學生的實際困難出發，用回饋循環設計學習活動。</p></div>
       <section class="panel teacher-dashboard" aria-labelledby="dashboardTitle">
         <div class="panel-heading"><div><span class="teacher-label">ANONYMOUS LEARNING ANALYTICS</span><h2 id="dashboardTitle">📊 教師學習分析後台</h2></div><span class="data-chip" id="teacherDataSource">這台裝置</span></div>
-        <p class="muted-note">查看首次答對率、學習弱點及複習表現。預設只分析本機資料；要看多台裝置，請匯入各裝置匯出的匿名紀錄。</p>
+        <p class="muted-note">可以讀取已同意同步的裝置上傳到雲端的匿名紀錄。數字是「作答題次／遊戲次數」，不能當成學生人數。</p>
+        <div class="cloud-tools"><button id="teacherCloudBtn" type="button" class="primary-button">☁️ 讀取雲端班級統計</button><p id="teacherCloudStatus" class="sr-status" role="status" aria-live="polite">需在下方輸入教師存取碼。尚未設定 Google 試算表時，仍可查看本機或手動匯入資料。</p></div>
         <div class="stats-grid teacher-kpis"><div class="stat-card"><span>正式題作答</span><strong id="teacherAttempts">0</strong><small>不含複習題</small></div><div class="stat-card"><span>首次答對率</span><strong id="teacherAccuracy">—</strong><small>未經提示獨立答對</small></div><div class="stat-card"><span>複習題獨立答對率</span><strong id="teacherReviewRate">—</strong><small>只計複習題</small></div></div>
         <div class="teacher-chart-layout"><div><h3>各類題型表現</h3><div id="teacherCategoryStats" class="teacher-chart-list"></div></div><div><h3>較常需要幫助的詞彙</h3><div id="teacherWeakWords" class="review-list"></div><p id="teacherDataCaution" class="small-fact"></p></div></div>
         <div class="teacher-import-controls">
@@ -115,12 +123,12 @@
           <button id="teacherLocalBtn" type="button" class="ghost-button">查看本機資料</button>
           <button id="teacherClearImportsBtn" type="button" class="ghost-button">清除已匯入資料</button>
         </div>
-        <p class="sr-status" id="teacherImportStatus" role="status" aria-live="polite">尚未匯入其他裝置的資料。這個後台不是雲端班級資料庫。</p>
+        <p class="sr-status" id="teacherImportStatus" role="status" aria-live="polite">可切換本機、手動匯入或雲端資料來源。</p>
       </section>
       <section class="panel ai-teacher-panel" aria-labelledby="aiTeacherTitle">
         <div class="panel-heading"><div><span class="teacher-label">AI TEACHING SUPPORT</span><h2 id="aiTeacherTitle">✦ AI 教學建議（Gemini）</h2></div><span class="ai-tag">教師專用操作</span></div>
-        <p>AI 只會收到匿名統計：總答題數、類別正確率、複習表現及較常答錯的詞彙；不傳送姓名、錄音或學生說的原話。</p>
-        <div class="ai-control-row"><div class="teacher-secret-field"><label for="teacherCodeInput">教師存取碼（不會儲存在瀏覽器）</label><input id="teacherCodeInput" type="password" autocomplete="off" placeholder="請輸入 Vercel 設定的教師存取碼" /></div><button type="button" id="teacherAiBtn" class="primary-button">✨ 產生 AI 教學建議</button></div>
+        <p>AI 只會收到所選資料來源的匿名彙總：總答題數、類別正確率、複習表現與常錯詞彙；不傳送姓名、錄音或學生原話。</p>
+        <div class="ai-control-row"><div class="teacher-secret-field"><label for="teacherCodeInput">教師存取碼（用於雲端統計與 Gemini AI；不會持久儲存）</label><input id="teacherCodeInput" type="password" autocomplete="off" placeholder="請輸入 Vercel 設定的教師存取碼" /></div><button type="button" id="teacherAiBtn" class="primary-button">✨ 產生 AI 教學建議</button></div>
         <p id="aiTeacherStatus" class="sr-status" role="status" aria-live="polite">需在 Vercel 設定 GEMINI_API_KEY 與 TEACHER_ACCESS_CODE 才能啟用真正的 AI 建議。</p>
         <div id="teacherAiResult" class="ai-advice-output" hidden><div class="advice-heading"><strong>Gemini AI 建議</strong><button id="copyAdviceBtn" type="button" class="ghost-button compact">複製建議</button></div><div id="teacherAdviceText" class="advice-text"></div><p class="small-fact">AI 建議僅供教學規劃參考，老師應結合課堂觀察判斷；無法據此評估個別學生的學習能力。</p></div>
         <div class="rule-advice"><strong>🧩 本機規則分析（非 AI）</strong><p id="ruleAdviceText">完成一輪任務後，這裡會提供簡單的教學觀察方向。</p></div>

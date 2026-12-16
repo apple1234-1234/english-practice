@@ -6,6 +6,79 @@
   const $ = id => document.getElementById(id);
   const STORE = 'esd-simple-progress-v2';
   const BANK_STORE = 'esd-simple-bank-v2';
+  const CONSENT_STORE = 'esd-classroom-sync-v1';
+  const OUTBOX_STORE = 'esd-classroom-outbox-v1';
+  const syncPreference = loadSyncPreference();
+  function loadSyncPreference(){
+    try{const data=JSON.parse(localStorage.getItem(CONSENT_STORE)||'null');return {enabled:data?.enabled===true,classCode:typeof data?.classCode==='string'?data.classCode.slice(0,48):''};}
+    catch(_){return {enabled:false,classCode:''};}
+  }
+  const syncStatus = () => document.getElementById('syncStatus');
+  function updateSyncStatus(text){if(syncStatus())syncStatus().textContent=text;}
+  function syncConfig(){return {enabled:document.getElementById('syncConsent').checked, classCode:document.getElementById('classCodeInput').value.trim()};}
+  function saveSyncConfig(){
+    const x=syncConfig();
+    try{localStorage.setItem(CONSENT_STORE,JSON.stringify(x));}catch(_){}
+    if(!x.enabled)updateSyncStatus('雲端同步已關閉；之前已上傳的紀錄不會自動刪除，未傳送的待同步項目將保留在本機。');
+    else if(!/^[A-Za-z0-9_-]{8,48}$/.test(x.classCode))updateSyncStatus('請輸入老師提供的有效班級代碼（8–48 字元）。');
+    else {updateSyncStatus('匿名同步已開啟：每次完成任務會自動上傳本次統計。');flushOutbox();}
+  }
+  // Send only one completed mission, never the browser's cumulative progress.
+  function sessionCloudStats(base,rev){
+    const cats=Object.fromEntries(['stationery','colors','combo'].map(k=>[k,{total:0,first:0}]));
+    const skills={};
+    for(const r of base){
+      cats[r.kind].total++;if(r.independent)cats[r.kind].first++;
+      const key=`${r.kind}:${r.id}`;
+      const s=skills[key]||(skills[key]={total:0,first:0});
+      s.total++;if(r.independent)s.first++;
+    }
+    return {total:base.length,first:base.filter(r=>r.independent).length,
+      assisted:base.filter(r=>r.wasCorrect&&!r.independent).length,sessions:1,
+      reviewTotal:rev.length,reviewIndependent:rev.filter(r=>r.independent).length,
+      byCategory:cats,bySkill:skills};
+  }
+  function newSessionId(){
+    if(crypto?.randomUUID)return crypto.randomUUID();
+    const a=new Uint8Array(16);crypto.getRandomValues(a);a[6]=(a[6]&15)|64;a[8]=(a[8]&63)|128;
+    const s=[...a].map(x=>x.toString(16).padStart(2,'0')).join('');
+    return `${s.slice(0,8)}-${s.slice(8,12)}-${s.slice(12,16)}-${s.slice(16,20)}-${s.slice(20)}`;
+  }
+  function currentOutbox(){try{const x=JSON.parse(localStorage.getItem(OUTBOX_STORE)||'[]');return Array.isArray(x)?x.slice(0,30):[];}catch(_){return [];}}
+  function saveOutbox(rows){try{localStorage.setItem(OUTBOX_STORE,JSON.stringify(rows.slice(-30)));}catch(_){}}
+  let flushing = false;
+  function queueCloudSession(base,rev){
+    const x=syncConfig();
+    if(!x.enabled)return;
+    if(!/^[A-Za-z0-9_-]{8,48}$/.test(x.classCode)){updateSyncStatus('尚未設定有效班級代碼，這次沒有上傳。');return;}
+    const q=currentOutbox();
+    // Drop earlier pending entries if the cap is reached: user sees the warning.
+    if(q.length>=30)updateSyncStatus('離線待同步已達 30 筆；最舊的未上傳紀錄會被移除。');
+    q.push({sessionId:newSessionId(),classCode:x.classCode,summary:sessionCloudStats(base,rev)});
+    saveOutbox(q);flushOutbox();
+  }
+  async function flushOutbox(){
+    if(flushing || !syncConfig().enabled || location.protocol==='file:')return;
+    const code=syncConfig().classCode;
+    if(!/^[A-Za-z0-9_-]{8,48}$/.test(code))return;
+    flushing=true;
+    try{
+      let q=currentOutbox();
+      for(const entry of [...q]){
+        if(entry.classCode!==code){updateSyncStatus('班級代碼已更換，舊班級待同步資料未上傳。');continue;}
+        const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),18000);
+        try{
+          const r=await fetch('/api/submit-session',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(entry),signal:controller.signal});
+          const response=await r.json().catch(()=>({}));
+          if(!r.ok)throw Error(response.error||`HTTP ${r.status}`);
+          q=q.filter(x=>x.sessionId!==entry.sessionId);saveOutbox(q);
+          updateSyncStatus('✅ 已自動同步本次匿名答題統計。');
+        }finally{clearTimeout(timer);}
+      }
+    }catch(err){updateSyncStatus(`暫時無法同步，已保存匿名待同步資料；下次使用時會重試。${err.message?'（'+String(err.message).slice(0,70)+'）':''}`);}
+    finally{flushing=false;}
+  }
+
   const DEFAULT_BANK = {
     stationery: [
       {id:'pen',en:'pen',zh:'原子筆',emoji:'🖊️'},
@@ -276,6 +349,7 @@
     progress.reviewIndependent+=rev.filter(r=>r.independent).length;
     progress.history.unshift({date:new Date().toISOString(),first:base.filter(r=>r.independent).length,total:base.length,reviewTotal:rev.length,reviewFirst:rev.filter(r=>r.independent).length});
     progress.history=progress.history.slice(0,50);save(STORE,progress);
+    queueCloudSession(base,rev);
     $('resultCorrect').textContent=`${base.filter(r=>r.independent).length} / ${base.length}`;
     $('resultAssisted').textContent=String(base.filter(r=>r.wasCorrect&&!r.independent).length);
     $('resultReview').textContent=`${rev.filter(r=>r.independent).length} / ${rev.length}`;
@@ -345,11 +419,13 @@
       rec.onend=()=>{if(recognition===rec)stopVoice();};rec.start();
     }catch(_){stopVoice();$('voiceStatus').textContent='無法開啟麥克風，請直接點選圖片。';}
   });
-  // ---- Anonymous teacher dashboard: explicit export/import, never automatic cloud collection. ----
+  // ---- Teacher dashboard: local, import, or opt-in cloud analytics. ----
   const EXPORT_SCHEMA='esd-teacher-summary-v1';
   let importedSummaries=[];
   let importedHashes=new Set();
   let teacherSource='local';
+  let cloudSummary=null;
+  let cloudSessionCount=0;
   let currentAdvice='';
   const safeCount=v=>Number.isSafeInteger(v)&&v>=0&&v<=1000000?v:0;
   const cleanText=v=>String(v||'').replace(/[<>\x00-\x1f]/g,'').slice(0,55);
@@ -400,6 +476,7 @@
     return out;
   }
   function teacherSnapshot(){
+    if(teacherSource==='cloud' && cloudSummary)return cloudSummary;
     return teacherSource==='imported'&&importedSummaries.length
       ?mergeTeacherSummaries(importedSummaries.map(x=>x.summary))
       :normalizeTeacherSummary(progress);
@@ -422,7 +499,7 @@
     $('teacherAttempts').textContent=String(s.total);
     $('teacherAccuracy').textContent=shortRate(s.first,s.total);
     $('teacherReviewRate').textContent=shortRate(s.reviewIndependent,s.reviewTotal);
-    $('teacherDataSource').textContent=teacherSource==='imported'&&importedSummaries.length?`匯入 ${importedSummaries.length} 份紀錄`:'這台裝置';
+    $('teacherDataSource').textContent=teacherSource==='cloud'&&cloudSummary?`☁️ 雲端 ${cloudSessionCount} 次任務`:(teacherSource==='imported'&&importedSummaries.length?`匯入 ${importedSummaries.length} 份紀錄`:'這台裝置');
     const chart=$('teacherCategoryStats');chart.replaceChildren();
     for(const kind of ['stationery','colors','combo']){
       const stat=s.byCategory[kind],pct=stat.total?Math.round(stat.first/stat.total*100):0;
@@ -466,6 +543,26 @@
     $('teacherImportStatus').textContent=`成功新增 ${ok} 份；忽略 ${skipped} 份（重複、無資料或格式不正確）。目前共匯入 ${importedSummaries.length} 份；匯入內容只存在此頁面記憶體，重新整理後會消失。`;
     e.target.value='';
   });
+
+  $('teacherCloudBtn').addEventListener('click',async()=>{
+    const code=$('teacherCodeInput').value.trim();
+    const status=$('teacherCloudStatus');
+    if(!code){status.textContent='請先在下方輸入教師存取碼。';return;}
+    if(location.protocol==='file:'){status.textContent='本機可練習，但雲端統計需要部署到 Vercel。';return;}
+    const btn=$('teacherCloudBtn');btn.disabled=true;status.textContent='正在讀取匿名雲端統計…';
+    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),25000);
+    try{
+      const r=await fetch('/api/class-summary',{method:'POST',headers:{'Content-Type':'application/json','x-teacher-code':code},body:'{}',signal:controller.signal});
+      const data=await r.json().catch(()=>({}));
+      if(!r.ok)throw Error(data.error||`HTTP ${r.status}`);
+      if(!data.summary)throw Error('沒有取得有效的雲端統計。');
+      cloudSummary=normalizeTeacherSummary(data.summary);
+      cloudSessionCount=Number(data.sessionCount)||0;
+      teacherSource='cloud';renderTeacherDashboard();
+      status.textContent=`✅ 已讀取 ${cloudSessionCount} 次匿名遊戲紀錄（不是學生人數）。${data.partial?'資料筆數已達查詢上限，統計僅含較新的紀錄。':''}`;
+    }catch(err){status.textContent=`無法讀取雲端統計：${err.name==='AbortError'?'請求逾時':err.message}`;}
+    finally{clearTimeout(timer);btn.disabled=false;}
+  });
   $('teacherLocalBtn').addEventListener('click',()=>{teacherSource='local';renderTeacherDashboard();$('teacherImportStatus').textContent='目前顯示這台裝置的資料。';});
   $('teacherClearImportsBtn').addEventListener('click',()=>{importedSummaries=[];importedHashes=new Set();teacherSource='local';renderTeacherDashboard();$('teacherImportStatus').textContent='已清除匯入的匿名統計，回到本機資料。';});
   $('teacherAiBtn').addEventListener('click',async()=>{
@@ -498,5 +595,14 @@
     try{await navigator.clipboard.writeText(currentAdvice);$('aiTeacherStatus').textContent='已複製 AI 教學建議。';}
     catch(_){$('aiTeacherStatus').textContent='瀏覽器不允許複製，請直接選取建議文字。';}
   });
+  // Opt-in is off by default on a fresh browser; persist preference locally.
+  $('syncConsent').checked=syncPreference.enabled;
+  $('classCodeInput').value=syncPreference.classCode;
+  $('syncConsent').addEventListener('change',saveSyncConfig);
+  $('classCodeInput').addEventListener('change',saveSyncConfig);
+  $('classCodeInput').addEventListener('blur',saveSyncConfig);
+  updateSyncStatus(syncPreference.enabled?'已記住匿名同步設定。完成任務後會自動上傳。':'預設不會上傳任何學習資料。');
+  window.addEventListener('online',()=>{if(syncConfig().enabled)flushOutbox();});
+  if(syncPreference.enabled)flushOutbox();
   refreshBankLabel();
 })();

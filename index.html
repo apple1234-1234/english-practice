@@ -4,586 +4,114 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#faf8f3" />
-  <meta name="description" content="英文文具小偵探：專為國小三年級設計，聽音辨認文具與顏色，自動複習容易答錯的內容。" />
+  <meta name="description" content="英文文具小偵探：國小三年級字母、顏色、文具互動遊戲，搭配語音與分層鷹架提示。" />
   <title>English Supply Detective｜英文文具小偵探</title>
-  <style>
-:root{--ink:#172b35;--muted:#66747c;--paper:#faf8f3;--white:#fff;--line:#e5e5dc;--navy:#1d3540;--teal:#197c70;--teal-light:#e8f4ed;--coral:#e77e61;--yellow:#f4c870;--shadow:0 15px 40px rgba(34,52,52,.08);font-family:'Noto Sans TC','Microsoft JhengHei',ui-sans-serif,system-ui,sans-serif;color:var(--ink);background:var(--paper)}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse 420px 300px at 4% 9%,#f4e8cb50,transparent),var(--paper)}button,input{font:inherit}button{cursor:pointer}button:disabled{cursor:default}a{color:inherit}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #4ca7e3;outline-offset:3px}button[hidden],section[hidden],div[hidden]{display:none!important}.app-shell{max-width:1260px;margin:auto;padding:0 34px}.site-header{height:100px;display:flex;align-items:center;gap:24px;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:11px;text-decoration:none;line-height:1.2;flex-shrink:0}.brand-mark{font-size:32px;color:var(--teal);transform:rotate(-14deg)}.brand strong{display:block;letter-spacing:-.5px;font-size:18px}.brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:2.1px;margin-top:4px}.main-nav{display:flex;gap:6px;padding:6px;background:#efeee8;border-radius:50px}.nav-btn{border:0;background:transparent;padding:12px 20px;border-radius:30px;color:#5e6d71;font-size:13px;font-weight:700;white-space:nowrap}.nav-btn.active{background:#fff;color:var(--ink);box-shadow:0 2px 8px #213b3e13}.nav-btn:hover{color:var(--teal)}.header-status{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);white-space:nowrap}.status-dot{width:9px;height:9px;background:#55ae85;border-radius:50%;box-shadow:0 0 0 5px #55ae851a}.page{display:none;animation:appear .25s ease}.page.active{display:block}@keyframes appear{from{opacity:.65;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}.hero{display:grid;grid-template-columns:1fr .98fr;gap:30px;min-height:365px;padding:60px 8px 30px;align-items:center}.eyebrow{display:inline-block;color:#1a847a;font-size:11px;letter-spacing:2px;font-weight:850}.tiny-sparkle{margin-right:7px;color:var(--coral)}.hero h1{font-size:clamp(43px,5vw,68px);line-height:1.19;letter-spacing:-2.5px;margin:20px 0 16px;font-weight:900}.hero h1 em{font-style:normal;color:var(--teal)}.hero p{color:var(--muted);font-size:17px;line-height:1.9;max-width:440px;margin:0}.hero-tags{display:flex;gap:11px;flex-wrap:wrap;margin-top:27px}.hero-tags span{font-size:12px;font-weight:750;border:1px solid #e7e6da;background:#fff7;padding:8px 12px;border-radius:30px}.hero-art{height:310px;position:relative;isolation:isolate}.orbit{position:absolute;border:2px dashed #b5d8cd;border-radius:50%;inset:27px 78px 30px 85px;transform:rotate(-12deg)}.orbit-b{inset:57px 40px 49px 125px;border-color:#f3d9ae;transform:rotate(26deg)}.magnifier{position:absolute;left:40%;top:13%;width:183px;height:183px;background:#f6c65a;border:13px solid #1b3d43;border-radius:50%;display:flex;justify-content:center;align-items:center;box-shadow:14px 15px 0 #1d47531e,0 15px 55px #1e505517;transform:rotate(-17deg)}.magnifier:after{content:"";position:absolute;width:35px;height:125px;border-radius:19px;background:#23464e;left:134px;top:140px;transform:rotate(-39deg);z-index:-1}.magnifier span{font-size:103px;transform:rotate(19deg);filter:drop-shadow(0 7px 2px #ad720a38)}.art-card{position:absolute;width:126px;height:140px;background:#fff;border:2px solid #e3ece5;box-shadow:var(--shadow);border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-10deg)}.art-card span{font-size:66px}.art-card small{font-weight:900;color:#50616a;letter-spacing:1.5px;font-size:11px}.art-card-a{left:7%;top:10%;transform:rotate(-14deg)}.art-card-b{right:2%;bottom:4%;transform:rotate(11deg)}.art-note{position:absolute;right:7%;top:15%;background:#e8f4ed;padding:11px 19px;border-radius:18px;font-size:19px;font-weight:900;transform:rotate(9deg)}.art-note span{color:var(--teal)}.art-letter{position:absolute;left:9%;bottom:20px;color:var(--coral);font-size:36px;font-weight:1000;transform:rotate(-11deg)}.art-spark{position:absolute;font-size:40px;color:#e2a331;z-index:2}.art-spark-a{right:16%;top:3%}.art-spark-b{left:26%;bottom:1%;color:var(--teal)}.section-heading,.panel-heading{display:flex;justify-content:space-between;align-items:end;gap:15px}.section-heading h2{margin:8px 0 0;font-size:28px;letter-spacing:-.4px}.muted-note{font-size:12px;color:var(--muted)}.mode-section{padding:30px 4px 25px}.mode-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px;margin-top:24px}.mode-card{padding:20px 16px;text-align:left;display:flex;flex-direction:column;align-items:flex-start;min-height:242px;border:1.5px solid #e7e9df;background:#fff;border-radius:19px;transition:border-color .18s,transform .18s,box-shadow .18s}.mode-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}.mode-card.selected{border:2px solid var(--teal);background:#edf7f2;box-shadow:0 8px 23px #16887416}.mode-emoji{font-size:40px;line-height:1.3;margin-bottom:12px}.mode-english{font-size:9px;font-weight:900;letter-spacing:1.4px;color:#7a8a88;margin-bottom:5px}.mode-card strong{font-size:19px;letter-spacing:-.6px;margin-bottom:8px}.mode-text{font-size:12px;line-height:1.65;color:var(--muted);flex:1}.mode-footer{display:flex;width:100%;justify-content:space-between;border-top:1px solid #e5e9e3;margin-top:16px;padding-top:11px;color:#2b7f73;font-size:11px;font-weight:800}.start-row{display:flex;gap:20px;align-items:center;justify-content:center;margin:28px 0 0}.primary-button{padding:17px 35px;border-radius:15px;color:#fff;background:var(--teal);border:1px solid var(--teal);font-weight:850;box-shadow:0 5px 0 #0b5048;font-size:16px;transition:transform .15s,box-shadow .15s}.primary-button:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 7px 0 #0b5048}.primary-button:active:not(:disabled){transform:translateY(3px);box-shadow:0 2px 0 #0b5048}.primary-button span{margin-left:12px}.value-strip{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);margin-top:28px;padding:27px 10px 32px;gap:25px}.value-strip div{display:flex;align-items:center;gap:13px;color:#596b70;font-size:13px;font-weight:750}.value-strip b{font-size:13px;color:#1a8b80;letter-spacing:1px}.site-footer{border-top:1px solid var(--line);min-height:80px;display:flex;align-items:center;justify-content:space-between;gap:10px;color:#87918f;font-size:11px}.site-footer span:first-child{color:#3b625f;font-weight:900}
-/* GAME */
-.game-top{display:flex;justify-content:space-between;align-items:center;padding:28px 0}.text-back{background:none;border:0;color:#64767a;font-weight:750;padding:12px 0}.text-back:hover{color:var(--teal)}.round-label{letter-spacing:2px;color:var(--teal);font-weight:900;font-size:12px}.game-layout{display:grid;grid-template-columns:minmax(0,1fr) 295px;gap:20px;align-items:start;margin-bottom:45px}.game-card,.helper-card,.panel,.stat-card,.result-panel{border:1px solid #e4e6dd;background:var(--white);border-radius:24px;box-shadow:var(--shadow)}.game-card{padding:30px 34px 35px;min-height:630px}.game-progress-top{display:flex;justify-content:space-between;font-size:13px;color:#667879;font-weight:750}.progress-track{height:8px;background:#e7ece8;border-radius:25px;overflow:hidden;margin:13px 0 33px}.progress-fill{height:100%;width:0;background:#33a995;border-radius:25px;transition:width .35s ease}.prompt-badge{display:inline-block;color:#1c796e;background:#e9f6ee;border-radius:30px;padding:8px 13px;font-size:12px;font-weight:800}.game-card h2{font-size:clamp(30px,3.6vw,45px);line-height:1.26;margin:17px 0 5px;letter-spacing:-1px}.game-subtitle{color:var(--muted);font-size:14px;margin:7px 0 16px}.sound-button{padding:12px 19px;border-radius:13px;border:1.5px solid #c6e0d9;background:#f0f9f6;color:#206c61;font-weight:800}.sound-button:hover{background:#dff3eb}.choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:23px 0}.choice{height:155px;background:#fff;border:2px solid #e4e6e1;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;position:relative;transition:border .15s,transform .15s,background .15s}.choice:hover:not(:disabled){border-color:#47ac9c;transform:translateY(-2px)}.choice:disabled{opacity:.85}.choice.correct{border-color:#2c9978;background:#e5f7ee}.choice.wrong{border-color:#e79a87;background:#fff0e8}.choice .answer-symbol{font-size:63px;line-height:1.1;filter:drop-shadow(0 4px 2px #1d3b3b14)}.choice .letter-symbol{font-family:ui-rounded,system-ui,sans-serif;font-weight:1000;font-size:70px;color:#21645c}.choice .color-symbol{width:78px;height:78px;border-radius:21px;box-shadow:inset 0 0 0 2px #00000014,0 7px 0 #0000000a}.choice .combo-symbol{width:95px;height:95px;border-radius:20px;display:flex;justify-content:center;align-items:center;font-size:55px;box-shadow:inset 0 0 0 1px #00000013}.choice .choice-caption{font-size:12px;color:#627778;font-weight:750}.choice .choice-indicator{position:absolute;right:12px;top:10px;font-size:18px}.feedback{border-radius:12px;font-size:14px;font-weight:750;line-height:1.6;min-height:22px}.feedback.success{background:#e3f5eb;color:#216d53;padding:13px 17px}.feedback.error{background:#fff1e8;color:#ab5d40;padding:13px 17px}.next-button{margin-top:15px;width:100%}.helper-card{padding:27px 22px}.helper-mascot{width:73px;height:73px;border-radius:20px;background:#fdf0d5;display:grid;place-items:center;font-size:42px;margin-bottom:20px;transform:rotate(-5deg)}.helper-card h3{margin:9px 0 8px;font-size:22px}.helper-card>p{line-height:1.7;color:#75817d;font-size:13px;margin:0 0 18px}.hint-step{display:flex;align-items:center;gap:11px;margin:13px 0;font-size:13px;font-weight:700;color:#566a6a}.hint-step span{height:26px;width:26px;border-radius:50%;display:grid;place-items:center;background:#f1eee6;color:#977945;font-size:12px;font-weight:900}.secondary-button{padding:13px 20px;border-radius:13px;border:1.5px solid #bfd5cf;background:#f1f9f5;color:#236f63;font-size:13px;font-weight:850}.secondary-button:hover:not(:disabled){background:#dff1e7}.helper-card>.secondary-button,.helper-card>.ghost-button{width:100%}.hint-box{margin-top:15px;background:#fff8e7;border-radius:13px;padding:14px;color:#866021;font-size:13px;line-height:1.7;overflow-wrap:anywhere}.helper-divider{border-top:1px dashed #dee6db;margin:25px 0 16px}.ghost-button{border:1px solid #e3e8df;background:white;color:#61767b;border-radius:12px;padding:12px;font-size:13px;font-weight:800}.ghost-button:hover:not(:disabled){background:#f4f8f5}.ghost-button:disabled{opacity:.58}.helper-card .helper-fine{font-size:11px;line-height:1.6;margin-top:9px;margin-bottom:0}.result-panel{max-width:760px;margin:45px auto;padding:45px;text-align:center}.result-icon{font-size:60px;margin-bottom:12px}.result-panel h2{font-size:46px;margin:12px 0}.result-panel>p{color:var(--muted)}.result-numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:35px 0}.result-numbers div{background:#f4f8f4;border-radius:14px;padding:21px 5px}.result-numbers strong{display:block;color:var(--teal);font-size:38px}.result-numbers span{font-size:12px;color:#667572}.review-box{text-align:left;border-radius:13px;background:#fff6e8;padding:17px 23px;line-height:1.6}.review-box p{font-size:13px;color:#786754;margin:8px 0 0}.result-actions{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:20px;margin-top:28px}
-/* PROGRESS */
-.inside-heading{padding:48px 0 30px}.inside-heading h1{font-size:43px;margin:10px 0}.inside-heading p{color:var(--muted);font-size:15px}.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.stat-card{padding:25px}.stat-card span{font-size:13px;color:#718180}.stat-card strong{font-size:48px;display:block;margin:13px 0;color:var(--teal)}.stat-card small{font-size:11px;color:var(--muted)}.progress-details,.teacher-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}.panel{padding:28px;margin-bottom:18px}.panel h2{font-size:22px;margin:9px 0}.panel p{font-size:14px;color:#5c7073;line-height:1.9}.chart-row{margin:24px 0}.chart-head{display:flex;justify-content:space-between;font-size:13px;font-weight:750;margin-bottom:10px}.chart-track{height:11px;background:#eff1ec;border-radius:20px;overflow:hidden}.chart-bar{height:100%;background:#52b39b;border-radius:20px;transition:width .4s}.review-list{margin:18px 0 22px;display:flex;gap:9px;flex-wrap:wrap}.review-pill{border-radius:30px;background:#fff5e7;padding:8px 13px;color:#775b38;font-size:12px;font-weight:750}.privacy-note{font-size:12px;color:#677b79;margin:18px 0 40px}.teacher-label{font-size:11px;font-weight:900;letter-spacing:2px;color:#1a8b7c}.small-fact{font-size:12px!important;background:#f4f8f4;padding:13px 15px;border-radius:12px}.cld-panel{margin-top:4px}.cld-image{display:block;width:100%;height:auto;border-radius:16px;background:#f7faf7;border:1px solid #e6ebe5;margin-top:20px}.plain-link{text-decoration:none;color:var(--teal);font-size:13px;font-weight:800;white-space:nowrap}.plain-link:hover{text-decoration:underline}.file-row{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:18px}.file-label{display:inline-block;cursor:pointer}.file-row input[type=file]{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}.bank-status{font-size:12px;color:#3a8675;padding:12px 0}.danger-outline{border:1px solid #e8b3a3;color:#a54e37;background:#fffaf8;padding:12px 15px;border-radius:12px;font-size:12px;font-weight:750;margin-top:9px}.danger-outline:hover{background:#ffede9}.compact{padding:9px 13px}.data-chip{font-size:11px;background:#e9f5ec;color:#2c8072;padding:5px 10px;border-radius:20px}
-@media(max-width:1040px){.header-status{display:none}.mode-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{gap:10px}.game-layout{grid-template-columns:minmax(0,1fr) 260px}.game-card{padding:22px}.helper-card{padding:21px 17px}}
-@media(max-width:720px){.app-shell{padding:0 15px}.site-header{height:auto;min-height:87px;flex-wrap:wrap;justify-content:center;gap:10px;padding:15px 0}.brand{margin-right:auto}.brand strong{font-size:15px}.main-nav{order:3;width:100%;justify-content:space-between}.nav-btn{padding:9px 14px;font-size:12px}.hero{grid-template-columns:1fr;padding:33px 6px 10px;gap:0}.hero h1{font-size:42px}.hero p{font-size:14px}.hero-art{height:220px;max-width:430px;width:100%;margin:20px auto 0;transform:scale(.85);transform-origin:center}.magnifier{left:42%;top:4%;width:148px;height:148px;border-width:10px}.magnifier span{font-size:75px}.magnifier:after{left:108px;top:109px;height:99px;width:28px}.art-card{width:100px;height:104px}.art-card span{font-size:51px}.art-card-a{left:1%}.art-card-b{right:2%}.art-note{font-size:14px}.art-letter{font-size:25px}.section-heading h2{font-size:24px}.section-heading>.muted-note{display:none}.mode-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.mode-card{min-height:204px;padding:15px 12px}.mode-card strong{font-size:16px}.mode-english{font-size:8px}.mode-emoji{font-size:33px}.start-row{flex-direction:column;gap:13px}.start-row .primary-button{width:100%}.value-strip{grid-template-columns:1fr;gap:15px}.site-footer{flex-wrap:wrap;justify-content:center;text-align:center;padding:20px 0}.game-layout{grid-template-columns:1fr;gap:16px}.game-card{padding:19px 17px;min-height:0}.choice{height:132px}.choice .answer-symbol{font-size:48px}.choice .letter-symbol{font-size:53px}.choice .color-symbol{height:60px;width:60px}.choice .combo-symbol{height:70px;width:70px;font-size:41px}.game-card h2{font-size:32px}.helper-card{padding:23px}.helper-card .helper-mascot{display:none}.result-panel{margin:22px auto;padding:25px 15px}.result-panel h2{font-size:35px}.result-numbers strong{font-size:29px}.result-numbers span{font-size:10px}.stats-grid{grid-template-columns:repeat(3,1fr);gap:8px}.stat-card{padding:14px 9px}.stat-card strong{font-size:30px}.stat-card span{font-size:11px}.progress-details,.teacher-grid{grid-template-columns:1fr;gap:0}.panel{padding:22px 17px}.inside-heading h1{font-size:32px}.panel-heading{align-items:center;flex-wrap:wrap}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
-
-.audio-actions{display:flex;gap:11px;align-items:center;flex-wrap:wrap}.voice-button{background:#fff9ec;border-color:#f2d9a9;color:#805c2a}.voice-button:hover{background:#fff1d7}.voice-button.listening{background:#fbe5dc;border-color:#e68c6e;color:#a24630}.voice-status{font-size:12px;color:#6f807d;min-height:15px;margin-top:8px}
-@media(max-width:480px){.audio-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.audio-actions button{font-size:11px;padding:12px 9px}}
-
-/* Listening-first task: text answer appears only when help is requested. */
-.text-help-button{background:#f4f5ff;border-color:#d7dcef;color:#555a95}
-.text-help-button:hover{background:#eaedff}
-.prompt-aid{padding:14px 16px;margin:12px 0 4px;border-radius:13px;background:#fff9e9;border:1px solid #f0dcae;color:#6d5b2c;font-size:19px;font-weight:800;line-height:1.5}
-.choice.eliminated{opacity:.27;filter:grayscale(.8);border-style:dashed;transform:none;cursor:not-allowed}
-@media(max-width:480px){.audio-actions{grid-template-columns:1fr 1fr}.text-help-button{grid-column:1/-1}}
-
-/* Simplified student experience: single Start, no selectable levels or AI coach. */
-.home-start-section{margin:8px 4px 15px;padding:26px 28px 32px;border:1px solid #dce8df;border-radius:24px;background:linear-gradient(115deg,#eef8f2,#fffdf6);box-shadow:0 12px 36px rgba(32,79,67,.06)}
-.home-journey{display:flex;justify-content:center;align-items:center;gap:13px;flex-wrap:wrap;font-size:14px;color:#466b62;font-weight:800}
-.home-journey span:not(:nth-child(even)){display:flex;align-items:center;gap:7px;background:#fff;padding:11px 15px;border-radius:14px;border:1px solid #e3ebe5}
-.home-journey b{color:#168b77;font-size:18px}
-.home-start-section .start-row{margin:24px 0 0}
-.home-start-section .primary-button{font-size:21px;min-width:310px;padding:20px 30px;box-shadow:0 6px 0 #12564b}
-.start-note{text-align:center;color:#6a7d77;font-size:13px;margin:20px 0 0;line-height:1.7}
-.prompt-aid{white-space:pre-line}
-.hint-box{white-space:pre-line}
-@media(max-width:720px){.home-start-section{padding:21px 14px 25px}.home-journey{gap:7px;font-size:12px}.home-journey span:not(:nth-child(even)){padding:9px}.home-start-section .primary-button{width:100%;min-width:0;font-size:17px;padding:18px 12px}.game-card{min-height:0}.game-layout{margin-bottom:24px}}
-
-</style>
-  
+  <link rel="stylesheet" href="./style.css" />
+  <script src="./app.js" defer></script>
 </head>
 <body>
-<div class="app-shell">
-  <header class="site-header">
-    <a class="brand" href="#home" id="homeLink" aria-label="英文文具小偵探首頁"><span class="brand-mark" aria-hidden="true">✳</span><span><strong>Supply Detective</strong><small>英文文具小偵探</small></span></a>
-    <nav class="main-nav" aria-label="主要選單">
-      <button type="button" data-page="home" class="nav-btn active">開始遊戲</button>
-      <button type="button" data-page="progress" class="nav-btn">我的進步</button>
-      <button type="button" data-page="teacher" class="nav-btn">教師專區</button>
-    </nav>
-    <div class="header-status"><span class="status-dot"></span><span>免登入・基本遊戲免網路</span></div>
-  </header>
-  <main>
-    <section id="homePage" class="page active" aria-labelledby="heroTitle">
-      <div class="hero">
-        <div class="hero-copy">
-          <span class="eyebrow">✦ 英語探險學習室 / GRADE 3</span>
-          <h1 id="heroTitle">聽一聽，<br /><em>找出英文線索！</em></h1>
-          <p>認識文具與顏色，答錯會有小提示。沒有複雜關卡，按下 Start 就出發！</p>
-          <div class="hero-tags"><span>🔊 英文聽辨</span><span>💡 分層提示</span><span>🎯 弱點複習</span></div>
-        </div>
-        <div class="hero-art" aria-hidden="true">
-          <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
-          <div class="art-spark art-spark-a">✦</div><div class="art-spark art-spark-b">✧</div>
-          <div class="art-card art-card-a"><span>✏️</span><small>PENCIL</small></div>
-          <div class="art-card art-card-b"><span>📘</span><small>BOOK</small></div>
-          <div class="magnifier"><span>🖊️</span></div>
-          <div class="art-note">Find it! ↗</div><div class="art-letter">● ● ●</div>
-        </div>
-      </div>
-      <section class="home-start-section" aria-label="開始挑戰">
-        <div class="home-journey"><span><b>①</b> 聽文具</span><span aria-hidden="true">→</span><span><b>②</b> 聽顏色</span><span aria-hidden="true">→</span><span><b>③</b> 組合挑戰</span><span aria-hidden="true">→</span><span><b>④</b> 自動複習</span></div>
-        <div class="start-row"><button id="startBtn" class="primary-button" type="button">🚀 Start 開始偵探任務 <span aria-hidden="true">→</span></button></div>
-        <p class="start-note">每次 8 題；若有答錯或需要提示，最後會自動安排最多 3 題複習。</p>
-      </section>
-      <section class="value-strip" aria-label="遊戲特色"><div><b>01</b><span>先聽英文，不提前顯示答案</span></div><div><b>02</b><span>答錯有三階段提示</span></div><div><b>03</b><span>記錄真正的首次答對率</span></div></section>
-    </section>
+  <div class="app-shell">
+    <header class="site-header">
+      <a class="brand" href="#home" id="homeLink" aria-label="英文文具小偵探首頁">
+        <span class="brand-mark" aria-hidden="true">✳</span>
+        <span><strong>Supply Detective</strong><small>英文文具小偵探</small></span>
+      </a>
+      <nav class="main-nav" aria-label="主要選單">
+        <button type="button" data-page="home" class="nav-btn active">闖關遊戲</button>
+        <button type="button" data-page="progress" class="nav-btn">我的進步</button>
+        <button type="button" data-page="teacher" class="nav-btn">教師專區</button>
+      </nav>
+      <div class="header-status"><span class="status-dot"></span><span>免登入・可離線遊玩</span></div>
+    </header>
 
-    <section id="gamePage" class="page" aria-labelledby="gameTitle">
-      <div class="game-top"><button class="text-back" id="exitGame" type="button">← 回首頁</button><span class="round-label" id="roundLabel">DETECTIVE MISSION</span></div>
-      <div class="game-layout">
-        <div class="game-main"><div class="game-card">
-          <div class="game-progress-top"><span id="questionIndex">第 1 題 / 共 8 題</span><span id="pointsLabel">⭐ 首次答對 0 題</span></div>
-          <div class="progress-track" aria-label="答題進度"><div class="progress-fill" id="progressFill"></div></div>
-          <div class="prompt-badge" id="categoryBadge">文具聽辨</div>
-          <h2 id="gameTitle">Listen and choose!</h2>
-          <p id="chinesePrompt" class="game-subtitle">按播放題目，再選出你聽到的圖片。</p>
-          <div class="audio-actions">
-            <button type="button" id="speakBtn" class="sound-button">🔊 播放英文題目</button>
-            <button type="button" id="voiceBtn" class="sound-button voice-button">🎙 用英文回答（選用）</button>
-            <button type="button" id="revealPromptBtn" class="sound-button text-help-button">👀 需要文字協助？</button>
+    <main>
+      <section id="homePage" class="page active" aria-labelledby="heroTitle">
+        <div class="hero">
+          <div class="hero-copy">
+            <span class="eyebrow"><span class="tiny-sparkle">✦</span> 英語探險學習室 / GRADE 3</span>
+            <h1 id="heroTitle">一邊玩，<br /><em>一邊學英文！</em></h1>
+            <p>聽英文、找文具、認顏色。答錯也沒關係，小偵探提示會一步一步幫你！</p>
+            <div class="hero-tags"><span>🔊 聽得懂</span><span>🧩 玩得會</span><span>🌱 慢慢進步</span></div>
           </div>
-          <p id="promptAid" class="prompt-aid" hidden></p>
-          <div id="voiceStatus" class="voice-status" aria-live="polite"></div>
-          <div id="choiceGrid" class="choice-grid" aria-label="四個圖片選項"></div>
-          <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
-          <button id="nextBtn" type="button" class="primary-button next-button" hidden>下一題 →</button>
-        </div></div>
-        <aside class="helper-card" aria-labelledby="helperTitle">
-          <div class="helper-mascot" aria-hidden="true">🦉</div>
-          <span class="eyebrow">HELP WHEN YOU NEED IT</span>
-          <h3 id="helperTitle">小偵探提示站</h3>
-          <p>先自己試試看，需要時再領取提示。錯誤也是學習線索！</p>
-          <div class="hint-step"><span>1</span> 再聽一次英文</div>
-          <div class="hint-step"><span>2</span> 排除一個錯誤選項</div>
-          <div class="hint-step"><span>3</span> 看完整示範</div>
-          <button type="button" class="secondary-button" id="hintBtn">💡 我需要提示</button>
-          <div id="hintBox" class="hint-box" role="status" aria-live="polite" hidden></div>
-        </aside>
-      </div>
-    </section>
-
-    <section id="resultPage" class="page" aria-labelledby="resultTitle">
-      <div class="result-panel">
-        <div class="result-icon" aria-hidden="true">🏅</div><span class="eyebrow">MISSION COMPLETE</span>
-        <h2 id="resultTitle">任務完成！</h2><p id="resultLead">每一次嘗試，都讓你更熟悉英文。</p>
-        <div class="result-numbers">
-          <div><strong id="resultCorrect">0 / 8</strong><span>正式題首次答對</span></div>
-          <div><strong id="resultAssisted">0</strong><span>正式題協助後答對</span></div>
-          <div><strong id="resultReview">0 / 0</strong><span>複習題獨立答對</span></div>
+          <div class="hero-art" aria-label="彩色文具與偵探主題插畫">
+            <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+            <div class="art-spark art-spark-a">✦</div><div class="art-spark art-spark-b">✧</div>
+            <div class="art-card art-card-a"><span>✏️</span><small>PENCIL</small></div>
+            <div class="art-card art-card-b"><span>📘</span><small>BOOK</small></div>
+            <div class="magnifier"><span>🖊️</span></div>
+            <div class="art-note">Find it! <span>↗</span></div>
+            <div class="art-letter">ABC</div>
+          </div>
         </div>
-        <div class="review-box"><strong>📌 下次可以再練習</strong><p id="reviewText">完成今日任務！</p></div>
-        <div class="result-actions"><button type="button" class="primary-button" id="againBtn">🔄 再玩一次</button><button type="button" class="secondary-button" id="viewProgressBtn">看看我的進步</button></div>
-      </div>
-    </section>
 
-    <section id="progressPage" class="page" aria-labelledby="progressTitle">
-      <div class="inside-heading"><span class="eyebrow">MY LEARNING JOURNEY</span><h1 id="progressTitle">我的進步</h1><p>正式題與複習題分開統計，避免把提示後答對當作首次答對。</p></div>
-      <div class="stats-grid"><div class="stat-card"><span>正式題累計</span><strong id="totalAnswers">0</strong><small>題</small></div><div class="stat-card"><span>首次答對率</span><strong id="firstAccuracy">—</strong><small>不含複習題</small></div><div class="stat-card"><span>完成任務</span><strong id="sessionCount">0</strong><small>次</small></div></div>
-      <div class="progress-details"><div class="panel"><h2>我的學習地圖</h2><p class="muted-note">分別看文具、顏色與綜合聽辨</p><div id="categoryStats"></div></div><div class="panel"><h2>複習小提醒</h2><div id="reviewList" class="review-list"></div><button type="button" class="secondary-button" id="practiceWeakBtn">練習需要加強的單字 ↗</button></div></div>
-      <p class="privacy-note">🔒 學習紀錄只保存在這台裝置的瀏覽器中，不需登入或輸入姓名。</p>
-    </section>
+        <section class="mode-section" aria-labelledby="modeTitle">
+          <div class="section-heading"><div><span class="eyebrow">CHOOSE YOUR MISSION</span><h2 id="modeTitle">今天想挑戰什麼？</h2></div><span class="muted-note">每次 8 題・答錯有提示</span></div>
+          <div class="mode-grid" id="modeGrid">
+            <button type="button" class="mode-card selected" data-mode="mixed" aria-pressed="true"><span class="mode-emoji" aria-hidden="true">🧭</span><span class="mode-english">ALL MISSIONS</span><strong>全能小偵探</strong><span class="mode-text">字母、文具、顏色都來試試！</span><span class="mode-footer">推薦入門 <span aria-hidden="true">↗</span></span></button>
+            <button type="button" class="mode-card" data-mode="letters" aria-pressed="false"><span class="mode-emoji" aria-hidden="true">🔤</span><span class="mode-english">LETTERS</span><strong>字母挑戰</strong><span class="mode-text">聽一聽，找出 A、B、C、D。</span><span class="mode-footer">基礎關卡 <span aria-hidden="true">↗</span></span></button>
+            <button type="button" class="mode-card" data-mode="stationery" aria-pressed="false"><span class="mode-emoji" aria-hidden="true">✏️</span><span class="mode-english">SCHOOL SUPPLIES</span><strong>文具挑戰</strong><span class="mode-text">找出老師說的英文文具。</span><span class="mode-footer">圖片認詞 <span aria-hidden="true">↗</span></span></button>
+            <button type="button" class="mode-card" data-mode="colors" aria-pressed="false"><span class="mode-emoji" aria-hidden="true">🎨</span><span class="mode-english">COLORS</span><strong>顏色挑戰</strong><span class="mode-text">聽顏色，選出正確色塊。</span><span class="mode-footer">顏色辨識 <span aria-hidden="true">↗</span></span></button>
+            <button type="button" class="mode-card" data-mode="combo" aria-pressed="false"><span class="mode-emoji" aria-hidden="true">🎒</span><span class="mode-english">BONUS MISSION</span><strong>顏色＋文具</strong><span class="mode-text">Find the blue pen! 綜合挑戰。</span><span class="mode-footer">進階任務 <span aria-hidden="true">↗</span></span></button>
+          </div>
+          <div class="start-row"><button id="startBtn" class="primary-button" type="button">開始偵探任務 <span aria-hidden="true">→</span></button><span class="muted-note">不需要帳號，立即開始</span></div>
+        </section>
+        <section class="value-strip" aria-label="遊戲特色"><div><b>01</b><span>清楚的題目與圖片</span></div><div><b>02</b><span>逐步給提示，不怕答錯</span></div><div><b>03</b><span>記錄自己的學習成長</span></div></section>
+      </section>
 
-    <section id="teacherPage" class="page" aria-labelledby="teacherTitle">
-      <div class="inside-heading"><span class="eyebrow">FOR TEACHERS / PROJECT REPORT</span><h1 id="teacherTitle">教師與專題設計</h1><p>從學生的實際困難出發，用回饋循環設計學習活動。</p></div>
-      <div class="teacher-grid"><article class="panel"><span class="teacher-label">01 / LEARNING PROBLEM</span><h2>想解決什麼困難？</h2><p>學生可能知道文具與顏色的單字，卻無法穩定完成聽辨與兩者組合的任務。傳統遊戲答錯後往往缺乏差異化協助。</p><p class="small-fact">這是設計假設，需要透過前測和課堂觀察確認。</p></article><article class="panel"><span class="teacher-label">02 / THEORY</span><h2>鷹架教學 Scaffolding</h2><p>先讓學生獨立聽辨，需要時逐步提供重聽、排除選項及示範，並在題目結束後自動安排弱點複習。</p><p class="small-fact">分開統計「首次答對」「協助後答對」「複習題獨立答對」。</p></article></div>
-      <article class="panel cld-panel"><div class="panel-heading"><div><span class="teacher-label">03 / SYSTEM THINKING</span><h2>CLD 因果循環圖</h2></div><span class="plain-link">動畫 SVG 已內嵌在下方</span></div><svg id="cldSvg" class="cld-image" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 520" width="1200" height="520" role="img" aria-labelledby="svgTitle svgDesc">
-<title id="svgTitle">English Supply Detective 學習系統因果循環圖</title>
-<desc id="svgDesc">R1：練習參與、熟練程度、成功經驗、學習意願形成增強循環。R2：答錯經驗、挫折感、練習迴避、詞彙不熟悉形成增強循環。B1：答錯率增加使適切提示增加，理解程度提高後使答錯率下降，形成平衡循環。</desc>
-<defs>
- <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fafaf5"/><stop offset="1" stop-color="#eef5f0"/></linearGradient>
- <linearGradient id="green" x1="0" y1="0" x2="1"><stop stop-color="#e3f5ed"/><stop offset="1" stop-color="#f5fffb"/></linearGradient>
- <linearGradient id="orange" x1="0" y1="0" x2="1"><stop stop-color="#fff1e2"/><stop offset="1" stop-color="#fffbf6"/></linearGradient>
- <linearGradient id="blue" x1="0" y1="0" x2="1"><stop stop-color="#e6effe"/><stop offset="1" stop-color="#f7faff"/></linearGradient>
- <marker id="arrowG" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7" fill="none" stroke="#26927d" stroke-width="1.6"/></marker>
- <marker id="arrowO" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7" fill="none" stroke="#c7814a" stroke-width="1.6"/></marker>
- <marker id="arrowB" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7" fill="none" stroke="#4b75be" stroke-width="1.6"/></marker>
- <filter id="shadow"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#26463e" flood-opacity=".08"/></filter>
- <style><![CDATA[
-  .heading{font:900 29px 'Microsoft JhengHei',system-ui,sans-serif;fill:#19343b}.sub{font:500 14px 'Microsoft JhengHei',system-ui,sans-serif;fill:#637975}.title{font:800 21px 'Microsoft JhengHei',system-ui,sans-serif;fill:#22383d}.info{font:500 13px 'Microsoft JhengHei',system-ui,sans-serif;fill:#66817b}.node{fill:#fff;stroke-width:1.7}.text{font:700 17px 'Microsoft JhengHei',system-ui,sans-serif;fill:#283c43;text-anchor:middle;dominant-baseline:middle}.s{font:900 17px system-ui;fill:#fff;text-anchor:middle;dominant-baseline:middle}.sign{font:900 16px system-ui;text-anchor:middle;dominant-baseline:middle;fill:#456960}.line{fill:none;stroke-width:3;stroke-linecap:round;stroke-dasharray:7 6;animation:flow 2.5s linear infinite}.slow{animation-duration:3.2s}.badge{font:900 11px system-ui,sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:middle}@keyframes flow{to{stroke-dashoffset:-78}}@media(prefers-reduced-motion:reduce){.line{animation:none}}
- ]]></style>
-</defs>
-<rect x="0" y="0" width="1200" height="520" rx="24" fill="url(#bg)"/>
-<text x="42" y="54" class="heading">CLD · 學習回饋循環</text>
-<text x="43" y="82" class="sub">在學生答錯時介入適當提示，協助建立更可持續的練習循環。</text>
+      <section id="gamePage" class="page" aria-labelledby="gameTitle">
+        <div class="game-top"><button class="text-back" id="exitGame" type="button">← 返回任務選擇</button><span class="round-label" id="roundLabel">MISSION 01</span></div>
+        <div class="game-layout">
+          <div class="game-main">
+            <div class="game-card">
+              <div class="game-progress-top"><span id="questionIndex">第 1 題 / 共 8 題</span><span id="pointsLabel">⭐ 0 / 8</span></div>
+              <div class="progress-track" aria-label="闖關進度"><div class="progress-fill" id="progressFill"></div></div>
+              <div class="prompt-badge" id="categoryBadge">文具挑戰</div>
+              <h2 id="gameTitle">Listen & find!</h2>
+              <p id="chinesePrompt" class="game-subtitle">聽一聽，點選正確答案</p>
+              <div class="audio-actions"><button type="button" id="speakBtn" class="sound-button"><span aria-hidden="true">🔊</span> <span id="speakText">播放英文題目</span></button><button type="button" id="voiceBtn" class="sound-button voice-button">🎙 用英文回答（選用）</button></div><div id="voiceStatus" class="voice-status" aria-live="polite"></div>
+              <div id="choiceGrid" class="choice-grid" aria-label="請選擇答案"></div>
+              <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+              <button id="nextBtn" type="button" class="primary-button next-button" hidden>下一題 <span aria-hidden="true">→</span></button>
+            </div>
+          </div>
+          <aside class="helper-card" aria-labelledby="helperTitle">
+            <div class="helper-mascot" aria-hidden="true">🦉</div>
+            <span class="eyebrow">YOUR STUDY BUDDY</span>
+            <h3 id="helperTitle">小偵探提示站</h3>
+            <p>遇到困難可以先聽一次，再一步一步找線索！</p>
+            <div class="hint-step"><span>1</span> 再聽一次英文</div>
+            <div class="hint-step"><span>2</span> 給你單字線索</div>
+            <div class="hint-step"><span>3</span> 看示範再複習</div>
+            <button type="button" class="secondary-button" id="hintBtn">💡 我需要提示</button>
+            <div id="hintBox" class="hint-box" role="status" aria-live="polite" hidden></div>
+            <div class="helper-divider"></div>
+            <button type="button" class="ghost-button" id="aiHintBtn">✦ 試試 AI 學習教練</button>
+            <p class="helper-fine" id="aiHintStatus">AI 為選用功能，未設定也能正常遊戲。</p>
+          </aside>
+        </div>
+      </section>
 
-<g transform="translate(24 122)">
- <rect width="366" height="335" rx="20" fill="url(#green)" stroke="#bcded0" filter="url(#shadow)"/>
- <circle cx="31" cy="33" r="17" fill="#248d78"/><text x="31" y="34" class="badge">R1</text>
- <text x="60" y="40" class="title">成功經驗的增強循環</text>
- <text x="22" y="69" class="info">更多練習 → 更多成功經驗</text>
- <g>
-  <rect class="node" x="95" y="91" width="175" height="55" rx="13" stroke="#8dcfba"/><text class="text" x="183" y="119">練習參與</text>
-  <rect class="node" x="192" y="181" width="157" height="55" rx="13" stroke="#8dcfba"/><text class="text" x="270" y="208">辨識熟練度</text>
-  <rect class="node" x="95" y="271" width="175" height="50" rx="13" stroke="#8dcfba"/><text class="text" x="183" y="296">成功經驗</text>
-  <rect class="node" x="17" y="181" width="155" height="55" rx="13" stroke="#8dcfba"/><text class="text" x="94" y="208">學習意願</text>
-  <path class="line" stroke="#26927d" marker-end="url(#arrowG)" d="M271 121 Q325 127 291 180"/><text class="sign" x="333" y="148">+</text>
-  <path class="line slow" stroke="#26927d" marker-end="url(#arrowG)" d="M289 238 Q282 275 270 284"/><text class="sign" x="316" y="264">+</text>
-  <path class="line" stroke="#26927d" marker-end="url(#arrowG)" d="M95 296 Q45 289 65 238"/><text class="sign" x="43" y="269">+</text>
-  <path class="line slow" stroke="#26927d" marker-end="url(#arrowG)" d="M78 180 Q68 125 96 118"/><text class="sign" x="57" y="150">+</text>
- </g>
-</g>
+      <section id="resultPage" class="page" aria-labelledby="resultTitle">
+        <div class="result-panel"><div class="result-icon">🏅</div><span class="eyebrow">MISSION COMPLETE</span><h2 id="resultTitle">任務完成！</h2><p>每一次嘗試，都是新的進步。</p>
+        <div class="result-numbers"><div><strong id="resultCorrect">0</strong><span>首次答對</span></div><div><strong id="resultAssisted">0</strong><span>在協助下答對</span></div><div><strong id="resultHints">0</strong><span>使用提示次數</span></div></div>
+        <div class="review-box"><strong>下次可以練習</strong><p id="reviewText">你已經完成今日任務！</p></div>
+        <div class="result-actions"><button type="button" class="primary-button" id="againBtn">再玩一次 ↗</button><button type="button" class="secondary-button" id="viewProgressBtn">看看我的進步</button></div></div>
+      </section>
 
-<g transform="translate(417 122)">
- <rect width="366" height="335" rx="20" fill="url(#orange)" stroke="#ecd2b8" filter="url(#shadow)"/>
- <circle cx="31" cy="33" r="17" fill="#c37e46"/><text x="31" y="34" class="badge">R2</text>
- <text x="60" y="40" class="title">挫折感的增強循環</text>
- <text x="22" y="69" class="info">錯誤累積可能降低練習意願</text>
- <rect class="node" x="95" y="91" width="175" height="55" rx="13" stroke="#dfbd9e"/><text class="text" x="183" y="119">答錯經驗</text>
- <rect class="node" x="192" y="181" width="157" height="55" rx="13" stroke="#dfbd9e"/><text class="text" x="270" y="208">挫折感</text>
- <rect class="node" x="95" y="271" width="175" height="50" rx="13" stroke="#dfbd9e"/><text class="text" x="183" y="296">練習迴避</text>
- <rect class="node" x="17" y="181" width="155" height="55" rx="13" stroke="#dfbd9e"/><text class="text" x="94" y="208">詞彙不熟悉</text>
- <path class="line" stroke="#c7814a" marker-end="url(#arrowO)" d="M271 121 Q325 127 291 180"/><text class="sign" x="333" y="148">+</text>
- <path class="line slow" stroke="#c7814a" marker-end="url(#arrowO)" d="M289 238 Q282 275 270 284"/><text class="sign" x="316" y="264">+</text>
- <path class="line" stroke="#c7814a" marker-end="url(#arrowO)" d="M95 296 Q45 289 65 238"/><text class="sign" x="43" y="269">+</text>
- <path class="line slow" stroke="#c7814a" marker-end="url(#arrowO)" d="M78 180 Q68 125 96 118"/><text class="sign" x="57" y="150">+</text>
-</g>
+      <section id="progressPage" class="page" aria-labelledby="progressTitle"><div class="inside-heading"><span class="eyebrow">MY LEARNING JOURNEY</span><h1 id="progressTitle">我的進步</h1><p>成績不是全部，更重要的是你願意再試一次。</p></div>
+        <div class="stats-grid"><div class="stat-card"><span>完成題數</span><strong id="totalAnswers">0</strong><small>次作答紀錄</small></div><div class="stat-card"><span>第一次就答對</span><strong id="firstAccuracy">—</strong><small>首次答題正確率</small></div><div class="stat-card"><span>完成任務</span><strong id="sessionCount">0</strong><small>回合</small></div></div>
+        <div class="progress-details"><div class="panel"><h2>我的學習地圖</h2><p class="muted-note">不同任務的首次答題表現</p><div id="categoryStats"></div></div><div class="panel"><h2>複習小提醒</h2><div id="reviewList" class="review-list"></div><button class="secondary-button" type="button" id="practiceWeakBtn">練習需要加強的項目 ↗</button></div></div>
+        <p class="privacy-note">🔒 紀錄只儲存在這台裝置的瀏覽器中，不蒐集姓名、聲音檔案或照片。</p>
+      </section>
 
-<g transform="translate(810 122)">
- <rect width="366" height="335" rx="20" fill="url(#blue)" stroke="#c2d5ef" filter="url(#shadow)"/>
- <circle cx="31" cy="33" r="17" fill="#4b75be"/><text x="31" y="34" class="badge">B1</text>
- <text x="60" y="40" class="title">鷹架介入的平衡循環</text>
- <text x="22" y="69" class="info">提示協助理解，讓後續錯誤下降</text>
- <rect class="node" x="95" y="98" width="175" height="55" rx="13" stroke="#a3bce3"/><text class="text" x="183" y="125">答錯率</text>
- <rect class="node" x="187" y="229" width="161" height="56" rx="13" stroke="#a3bce3"/><text class="text" x="268" y="256">適切提示量</text>
- <rect class="node" x="17" y="229" width="152" height="56" rx="13" stroke="#a3bce3"/><text class="text" x="93" y="256">理解程度</text>
- <path class="line" stroke="#4b75be" marker-end="url(#arrowB)" d="M257 154 Q335 168 289 229"/><text class="sign" x="328" y="190">+</text>
- <path class="line slow" stroke="#4b75be" marker-end="url(#arrowB)" d="M187 258 L170 258"/><text class="sign" x="182" y="240">+</text>
- <path class="line" stroke="#4b75be" marker-end="url(#arrowB)" d="M67 227 Q38 168 111 153"/><text class="sign" x="43" y="187">−</text>
- <rect x="111" y="311" width="145" height="16" rx="8" fill="#4b75be" opacity=".13"/>
-</g>
-<text x="44" y="488" class="sub">＋ 同方向變化     − 反方向變化     R 增強循環     B 平衡循環</text>
-<text x="1174" y="488" text-anchor="end" class="sub">English Supply Detective · 設計模型，非實證因果結果</text>
-</svg>
-<p class="small-fact">CLD 為系統設計假設，箭頭的 + 與 − 代表變數間的同向與反向影響，尚不代表已證實的因果。</p></article>
-      <article class="panel"><div class="panel-heading"><div><span class="teacher-label">04 / EDITABLE CONTENT</span><h2>可更換的題庫</h2></div><button type="button" class="ghost-button compact" id="downloadBankBtn">下載題庫範本 ↓</button></div><p>核心題庫已內建程式，不需要額外下載 JSON。教師可以下載 JSON 範本修改文具或顏色，再將檔案匯入此裝置使用。</p><div class="file-row"><label for="bankUpload" class="secondary-button file-label">📁 匯入題庫</label><input id="bankUpload" type="file" accept=".json,application/json"/><button type="button" id="resetBankBtn" class="ghost-button">恢復內建題庫</button></div><div id="bankStatus" class="bank-status" role="status" aria-live="polite">目前使用內建題庫。</div></article>
-      <article class="panel"><span class="teacher-label">05 / AI AND EVALUATION</span><h2>背景 AI 與成效評估</h2><p>答題正確性由 JavaScript 判斷；當 Vercel 已設定 <code>GEMINI_API_KEY</code> 時，第二階段提示可在背景向 Gemini 請求一則簡短的補充學習策略。若未設定或連線失敗，直接使用內建規則提示，不影響作答。首頁和遊戲畫面不提供「AI 教練」入口。</p><p>可評估首次答對率、提示使用、複習表現與完成任務比例。沒有實驗對照組時，不應宣稱已證明 App 提升學習成效。</p><button id="clearProgressBtn" type="button" class="danger-outline">清除這台裝置的學習紀錄</button></article>
-    </section>
-  </main>
-  <footer class="site-footer"><span>✳ English Supply Detective</span><span>Listen · Try · Learn · Review</span><span>Made for Grade 3</span></footer>
-</div>
-<script>
-/* English Supply Detective - simplified, offline-first, listening-first.
-   No external question-bank fetch, no AI coach button, no mission picker.
-   Gemini is optional background help; answer grading always uses local rules. */
-(() => {
-  'use strict';
-  const $ = id => document.getElementById(id);
-  const STORE = 'esd-simple-progress-v2';
-  const BANK_STORE = 'esd-simple-bank-v2';
-  const DEFAULT_BANK = {
-    stationery: [
-      {id:'pen',en:'pen',zh:'原子筆',emoji:'🖊️'},
-      {id:'pencil',en:'pencil',zh:'鉛筆',emoji:'✏️'},
-      {id:'book',en:'book',zh:'書本',emoji:'📘'},
-      {id:'ruler',en:'ruler',zh:'尺',emoji:'📏'},
-      {id:'eraser',en:'eraser',zh:'橡皮擦',emoji:'🧽'},
-      {id:'bag',en:'school bag',zh:'書包',emoji:'🎒'}
-    ],
-    colors: [
-      {id:'red',en:'red',zh:'紅色',hex:'#ed6960'},
-      {id:'blue',en:'blue',zh:'藍色',hex:'#4c91dc'},
-      {id:'yellow',en:'yellow',zh:'黃色',hex:'#f1c453'},
-      {id:'green',en:'green',zh:'綠色',hex:'#63ae81'},
-      {id:'purple',en:'purple',zh:'紫色',hex:'#9f7bc6'},
-      {id:'orange',en:'orange',zh:'橘色',hex:'#f0a45d'}
-    ]
-  };
-  const NEW_PROGRESS = () => ({total:0,first:0,assisted:0,sessions:0,reviewTotal:0,reviewIndependent:0,byCategory:{},bySkill:{},history:[]});
-  const load = key => { try { return JSON.parse(localStorage.getItem(key) || 'null'); } catch (_) { return null; } };
-  const save = (key,val) => { try { localStorage.setItem(key, JSON.stringify(val)); } catch (_) {} };
-  const pick = a => a[Math.floor(Math.random()*a.length)];
-  const shuffle = a => { const x=[...a];for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]];}return x; };
-  const normalize = x => String(x||'').toLowerCase().replace(/[^a-z\s]/g,'').replace(/\s+/g,' ').trim();
-  const labels = {stationery:'文具',colors:'顏色',combo:'綜合'};
-  let bank = DEFAULT_BANK;
-  let progress = {...NEW_PROGRESS(),...(load(STORE)||{})};
-  let game = null;
-  let recognition = null;
-  let aiAvailable = true;  // after the first unavailable backend response, stop trying.
-  let aiInFlight = false;
-  try { const existing = load(BANK_STORE); if(existing)bank = validateBank(existing); } catch (_) {}
-
-  function validateBank(raw) {
-    if(!raw || !Array.isArray(raw.stationery) || !Array.isArray(raw.colors)) throw Error('必須有 stationery 和 colors 清單。');
-    const valid = (arr,name) => {
-      if(arr.length<4 || arr.length>30) throw Error(`${name} 需有 4–30 筆資料。`);
-      const ids = new Set();
-      return arr.map(row => {
-        if(!row || typeof row !== 'object')throw Error('題庫項目有誤。');
-        const id=String(row.id||'').trim().toLowerCase(), en=String(row.en||'').trim(), zh=String(row.zh||'').trim();
-        if(!/^[a-z][a-z0-9-]{0,24}$/.test(id) || ids.has(id) || !/^[a-z ]{1,30}$/i.test(en) || !zh || zh.length>18)throw Error(`${name} 有重複或不合法資料。`);
-        ids.add(id);
-        return {id,en,zh,...(name==='stationery'?{emoji:String(row.emoji||'📦').slice(0,6)}:{hex:String(row.hex||'')})};
-      });
-    };
-    const stationery=valid(raw.stationery,'stationery'),colors=valid(raw.colors,'colors');
-    if(colors.some(c=>!/^#[0-9a-fA-F]{6}$/.test(c.hex))) throw Error('顏色請使用 #RRGGBB 格式。');
-    return {stationery,colors};
-  }
-  function show(page){
-    document.querySelectorAll('.page').forEach(el=>el.classList.toggle('active',el.id===page+'Page'));
-    document.querySelectorAll('.nav-btn').forEach(el=>el.classList.toggle('active',el.dataset.page===page || (page==='game'&&el.dataset.page==='home') || (page==='result'&&el.dataset.page==='progress')));
-    if(page==='progress')renderProgress();
-    if(page==='teacher')refreshBankLabel();
-    window.scrollTo({top:0,behavior:'instant'});
-  }
-  document.querySelectorAll('[data-page]').forEach(el=>el.addEventListener('click',()=>{stopVoice();cancelSpeech();show(el.dataset.page); }));
-  $('homeLink').addEventListener('click',e=>{e.preventDefault();stopVoice();cancelSpeech();show('home');});
-  $('exitGame').addEventListener('click',()=>{stopVoice();cancelSpeech();show('home');});
-
-  function itemScore(kind,id){
-    const s = progress.bySkill[`${kind}:${id}`];
-    if(!s||!s.total)return 0.5;
-    return s.first/s.total;
-  }
-  function makeQuestion(kind,used=new Set(),targetId=null){
-    const pool=kind==='stationery'?bank.stationery.map(item=>({id:item.id,item,color:null})):
-      kind==='colors'?bank.colors.map(item=>({id:item.id,item,color:null})):
-      bank.colors.flatMap(color=>bank.stationery.map(item=>({id:`${color.id}-${item.id}`,item,color})));
-    let target;
-    if(targetId)target=pool.find(x=>x.id===targetId);
-    if(!target){
-      const ranked=pool.map(x=>({x,priority:(used.has(`${kind}:${x.id}`)?4:0)+itemScore(kind,x.id)*1.3+Math.random()*0.4})).sort((a,b)=>a.priority-b.priority);
-      target=pick(ranked.slice(0,Math.min(3,ranked.length))).x;
-    }
-    used.add(`${kind}:${target.id}`);
-    const q={kind,id:target.id,item:target.item,color:target.color,answerId:target.id};
-    q.prompt=kind==='stationery'?`Find the ${q.item.en}!`:
-      kind==='colors'?`Find ${q.item.en}!`:
-      `Find the ${q.color.en} ${q.item.en}!`;
-    const choices=[{id:q.id,item:q.item,color:q.color}];
-    if(kind==='stationery'||kind==='colors'){
-      const others=shuffle((kind==='stationery'?bank.stationery:bank.colors).filter(x=>x.id!==target.id)).slice(0,3);
-      choices.push(...others.map(item=>({id:item.id,item,color:null})));
-    }else{
-      const altColor=pick(bank.colors.filter(c=>c.id!==q.color.id));
-      const altItem=pick(bank.stationery.filter(s=>s.id!==q.item.id));
-      choices.push({id:`${altColor.id}-${q.item.id}`,item:q.item,color:altColor});
-      choices.push({id:`${q.color.id}-${altItem.id}`,item:altItem,color:q.color});
-      choices.push({id:`${altColor.id}-${altItem.id}`,item:altItem,color:altColor});
-    }
-    q.choices=shuffle(choices);
-    return q;
-  }
-  function standardQuestions(){
-    const used=new Set();
-    // Fixed learning progression; randomized targets/positions, not selectable 'levels'.
-    return [...shuffle(['stationery','stationery','stationery']).map(k=>makeQuestion(k,used)),
-      ...shuffle(['colors','colors']).map(k=>makeQuestion(k,used)),
-      ...shuffle(['combo','combo','combo']).map(k=>makeQuestion(k,used))];
-  }
-  function weakQuestions(){
-    const records=Object.entries(progress.bySkill||{}).filter(([key,s])=>s?.total>0&&s.first/s.total<0.85)
-      .sort((a,b)=>(a[1].first/a[1].total)-(b[1].first/b[1].total)).slice(0,8);
-    const used=new Set();
-    if(!records.length)return standardQuestions();
-    return [...records.map(([key])=>{
-      const split=key.indexOf(':');return makeQuestion(key.slice(0,split),used,key.slice(split+1));
-    }), ...standardQuestions()].slice(0,8);
-  }
-  function start(practiceWeak=false){
-    stopVoice();cancelSpeech();
-    game={phase:'main',questions:practiceWeak?weakQuestions():standardQuestions(),index:0,
-      baseResults:[],reviewResults:[],reviewQuestions:[],attempts:0,hintLevel:0,textHelp:false,
-      answered:false,disabled:false,questionToken:0};
-    show('game');renderQuestion();
-  }
-  $('startBtn').addEventListener('click',()=>start(false));
-  $('againBtn').addEventListener('click',()=>start(false));
-  $('practiceWeakBtn').addEventListener('click',()=>start(true));
-  $('viewProgressBtn').addEventListener('click',()=>show('progress'));
-  const current=()=>game?.questions[game.index];
-  const enOf=q=>q.kind==='combo'?`${q.color.en} ${q.item.en}`:q.item.en;
-  const zhOf=q=>q.kind==='combo'?`${q.color.zh}${q.item.zh}`:q.item.zh;
-  const supportsSpeech='speechSynthesis' in window && typeof SpeechSynthesisUtterance!=='undefined';
-  function cancelSpeech(){ if(supportsSpeech){try{speechSynthesis.cancel();}catch(_){}} }
-  function speak(text){
-    if(!supportsSpeech){showText('目前瀏覽器不支援語音，已改用文字協助。');return;}
-    try{
-      cancelSpeech();const u=new SpeechSynthesisUtterance(text);
-      u.lang='en-US';u.rate=.78;u.pitch=1.02;
-      u.onerror=()=>{if(!game?.answered)showText('語音無法播放，已改用文字協助。');};
-      speechSynthesis.speak(u);
-    }catch(_){showText('語音無法播放，已改用文字協助。');}
-  }
-  function showText(message='已顯示文字題目；這題會記為使用協助。'){
-    if(!game||game.answered)return;
-    game.textHelp=true;
-    $('promptAid').hidden=false;$('promptAid').textContent=current().prompt;
-    $('revealPromptBtn').hidden=true;$('chinesePrompt').textContent=message;
-  }
-  $('revealPromptBtn').addEventListener('click',()=>showText());
-  $('speakBtn').addEventListener('click',()=>{if(current()&&!game.answered)speak(current().prompt);});
-  function renderChoice(q,ch,index){
-    const b=document.createElement('button');b.type='button';b.className='choice';b.dataset.answer=ch.id;
-    const visual=document.createElement('span');visual.setAttribute('aria-hidden','true');
-    if(q.kind==='colors'){
-      visual.className='color-symbol';visual.style.background=ch.item.hex;
-    }else if(q.kind==='stationery'){
-      visual.className='answer-symbol';visual.textContent=ch.item.emoji;
-    }else{
-      visual.className='combo-symbol';visual.style.background=ch.color.hex;visual.textContent=ch.item.emoji;
-    }
-    b.appendChild(visual);
-    const num=document.createElement('span');num.className='choice-caption';num.textContent=`選項 ${index+1}`;b.appendChild(num);
-    const optionZh=q.kind==='combo'?`${ch.color.zh}${ch.item.zh}`:ch.item.zh;
-    b.setAttribute('aria-label',`選項 ${index+1}：${optionZh}`);
-    b.addEventListener('click',()=>choose(ch.id,b));
-    return b;
-  }
-  function renderQuestion(){
-    stopVoice();cancelSpeech();
-    const q=current();if(!q){completeMission();return;}
-    game.questionToken++;game.attempts=0;game.hintLevel=0;game.textHelp=false;game.answered=false;
-    $('roundLabel').textContent=game.phase==='review'?'REVIEW · 弱點複習':'DETECTIVE MISSION';
-    $('questionIndex').textContent=`${game.phase==='review'?'複習':'正式'}第 ${game.index+1} 題 / 共 ${game.questions.length} 題`;
-    $('pointsLabel').textContent=`⭐ 首次答對 ${game.baseResults.filter(r=>r.independent).length} 題`;
-    $('progressFill').style.width=`${game.index/game.questions.length*100}%`;
-    $('categoryBadge').textContent=labels[q.kind]+'聽辨';
-    $('gameTitle').textContent='Listen and choose!'; // no answer-leaking text
-    $('chinesePrompt').textContent='先按播放英文，再選出你聽到的圖片或顏色。';
-    $('promptAid').hidden=true;$('promptAid').textContent='';$('revealPromptBtn').hidden=false;
-    $('nextBtn').hidden=true;$('hintBox').hidden=true;$('hintBox').textContent='';
-    $('hintBtn').disabled=false;$('feedback').textContent='';$('feedback').className='feedback';
-    $('voiceStatus').textContent='';$('voiceBtn').disabled=false;
-    const grid=$('choiceGrid');grid.replaceChildren();q.choices.forEach((c,i)=>grid.appendChild(renderChoice(q,c,i)));
-    if(!supportsSpeech)showText('裝置不支援語音播放，已改用文字題目。');
-  }
-  function markAnswers(q,wrong=null){
-    document.querySelectorAll('#choiceGrid .choice').forEach(b=>{
-      b.disabled=true;
-      if(b.dataset.answer===q.answerId){b.classList.add('correct');const mark=document.createElement('span');mark.className='choice-indicator';mark.textContent='✓';b.appendChild(mark);}
-      else if(wrong===b)b.classList.add('wrong');
-    });
-  }
-  function recordAnswer(wasCorrect){
-    const q=current();if(!q||game.answered)return;
-    game.answered=true;
-    const independent=wasCorrect&&game.attempts===1&&game.hintLevel===0&&!game.textHelp;
-    const result={kind:q.kind,id:q.id,label:enOf(q),zh:zhOf(q),independent,wasCorrect,
-      hints:game.hintLevel,textHelp:game.textHelp,wrongCount:game.attempts-(wasCorrect?1:0)};
-    (game.phase==='main'?game.baseResults:game.reviewResults).push(result);
-    $('hintBtn').disabled=true;$('voiceBtn').disabled=true;
-    $('nextBtn').hidden=false;
-    $('nextBtn').textContent=game.index===game.questions.length-1?(game.phase==='main'?'完成本輪 →':'查看學習成果 →'):'下一題 →';
-    return result;
-  }
-  function choose(id,btn){
-    if(!game||game.answered)return;
-    const q=current();game.attempts++;
-    if(id===q.answerId){
-      const r=recordAnswer(true);markAnswers(q);
-      $('feedback').className='feedback success';
-      $('feedback').textContent=r.independent?`Great! 第一次就找到了 ${enOf(q)}！`:`找到了 ${enOf(q)}（${zhOf(q)}）。願意再試很棒！`;
-    }else{
-      btn.classList.add('wrong');
-      window.setTimeout(()=>btn.classList.remove('wrong'),600);
-      if(game.attempts>=3){
-        recordAnswer(false);markAnswers(q,btn);
-        $('feedback').className='feedback error';
-        $('feedback').textContent=`我們一起看答案：${enOf(q)}（${zhOf(q)}）。待會再練習一次！`;
-      }else{
-        $('feedback').className='feedback error';
-        $('feedback').textContent='再試一次！可以重播英文，或使用提示。';
-      }
-    }
-  }
-  function eliminateWrong(q){
-    const wrong=[...document.querySelectorAll('#choiceGrid .choice')].filter(b=>b.dataset.answer!==q.answerId&&!b.disabled);
-    if(!wrong.length)return;
-    const b=pick(wrong);b.disabled=true;b.classList.add('eliminated');
-  }
-  async function optionalBackgroundHint(q,token){
-    if(!aiAvailable||aiInFlight||location.protocol==='file:')return;
-    aiInFlight=true;
-    const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),2600);
-    try{
-      const response=await fetch('./api/hint',{method:'POST',headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({kind:q.kind,english:enOf(q),chinese:zhOf(q)}),signal:ctrl.signal});
-      if(!response.ok){if([404,405,503].includes(response.status))aiAvailable=false;return;}
-      const data=await response.json();
-      if(data.mode!=='ai'||typeof data.hint!=='string'||!data.hint.trim())return;
-      if(!game||game.questionToken!==token||game.answered||game.hintLevel!==2)return;
-      // Do not display a generated hint if it directly spells out the answer.
-      const target=enOf(q).toLowerCase();
-      if(data.hint.toLowerCase().includes(target))return;
-      $('hintBox').textContent+='\n✦ 小提醒：'+data.hint.slice(0,90);
-    }catch(_){/* Keep rules-based hints; gameplay never waits for the model. */}
-    finally{clearTimeout(timer);aiInFlight=false;}
-  }
-  $('hintBtn').addEventListener('click',()=>{
-    if(!game||game.answered)return;
-    const q=current();game.hintLevel=Math.min(3,game.hintLevel+1);
-    $('hintBox').hidden=false;
-    if(game.hintLevel===1){
-      $('hintBox').textContent='提示 1 / 3：再聽一次英文題目，這裡不會直接顯示答案。';
-      speak(q.prompt);
-    }else if(game.hintLevel===2){
-      eliminateWrong(q);
-      $('hintBox').textContent='提示 2 / 3：已幫你排除一個錯誤選項。再聽一遍、看看剩下的圖片！';
-      // Optional Gemini enhancement silently runs in the background, never blocking the game.
-      optionalBackgroundHint(q,game.questionToken);
-    }else{
-      recordAnswer(false);markAnswers(q);
-      $('hintBox').textContent=`提示 3 / 3：正確答案是 ${enOf(q)}（${zhOf(q)}）。先看示範，複習時再自己試！`;
-      $('feedback').className='feedback error';$('feedback').textContent='找到線索了！下一次會再試著自己完成。';
-    }
-  });
-  $('nextBtn').addEventListener('click',()=>{
-    if(!game||!game.answered)return;
-    game.index++;
-    if(game.index<game.questions.length){renderQuestion();return;}
-    if(game.phase==='main'){
-      const missed=game.baseResults.filter(r=>!r.independent)
-        .sort((a,b)=>(b.wrongCount+b.hints)-(a.wrongCount+a.hints)).slice(0,3);
-      if(missed.length){
-        const used=new Set();game.questions=missed.map(r=>makeQuestion(r.kind,used,r.id));
-        game.phase='review';game.index=0;renderQuestion();
-        $('chinesePrompt').textContent='現在是自動複習：看看能不能不用提示，就自己答對！';
-        return;
-      }
-    }
-    completeMission();
-  });
-  function completeMission(){
-    if(!game)return;
-    const base=game.baseResults, rev=game.reviewResults;
-    for(const r of base){
-      progress.total++;
-      if(r.independent)progress.first++;
-      else if(r.wasCorrect)progress.assisted++;
-      const cat=progress.byCategory[r.kind]||(progress.byCategory[r.kind]={total:0,first:0});
-      cat.total++;if(r.independent)cat.first++;
-      const key=`${r.kind}:${r.id}`,stat=progress.bySkill[key]||(progress.bySkill[key]={total:0,first:0,label:r.label});
-      stat.total++;if(r.independent)stat.first++;stat.label=r.label;
-    }
-    progress.sessions++;
-    progress.reviewTotal+=rev.length;
-    progress.reviewIndependent+=rev.filter(r=>r.independent).length;
-    progress.history.unshift({date:new Date().toISOString(),first:base.filter(r=>r.independent).length,total:base.length,reviewTotal:rev.length,reviewFirst:rev.filter(r=>r.independent).length});
-    progress.history=progress.history.slice(0,50);save(STORE,progress);
-    $('resultCorrect').textContent=`${base.filter(r=>r.independent).length} / ${base.length}`;
-    $('resultAssisted').textContent=String(base.filter(r=>r.wasCorrect&&!r.independent).length);
-    $('resultReview').textContent=`${rev.filter(r=>r.independent).length} / ${rev.length}`;
-    $('resultLead').textContent=rev.length?'你完成了正式任務，也挑戰了弱點複習！':'正式題全部獨立答對，今天不需要額外複習！';
-    const toPractice=new Set(base.filter(r=>!r.independent).map(r=>r.label));
-    for(const r of rev.filter(r=>r.independent))toPractice.delete(r.label);
-    $('reviewText').textContent=toPractice.size?`下一次可以再練習：${[...toPractice].join('、')}。`:'這次沒有未掌握的詞彙，真棒！';
-    stopVoice();cancelSpeech();show('result');
-  }
-  function renderProgress(){
-    $('totalAnswers').textContent=String(progress.total);
-    $('firstAccuracy').textContent=progress.total?Math.round(progress.first/progress.total*100)+'%':'—';
-    $('sessionCount').textContent=String(progress.sessions);
-    const stats=$('categoryStats');stats.replaceChildren();
-    for(const kind of ['stationery','colors','combo']){
-      const s=progress.byCategory[kind]||{total:0,first:0},pct=s.total?Math.round(s.first/s.total*100):0;
-      const row=document.createElement('div');row.className='chart-row';
-      const head=document.createElement('div');head.className='chart-head';
-      const name=document.createElement('span');name.textContent=labels[kind];
-      const val=document.createElement('span');val.textContent=s.total?`${pct}%`:'尚未挑戰';head.append(name,val);
-      const track=document.createElement('div');track.className='chart-track';
-      const bar=document.createElement('div');bar.className='chart-bar';bar.style.width=pct+'%';track.append(bar);
-      row.append(head,track);stats.append(row);
-    }
-    const list=$('reviewList');list.replaceChildren();
-    const needs=Object.values(progress.bySkill).filter(s=>s?.total>0&&s.first/s.total<.85)
-      .sort((a,b)=>a.first/a.total-b.first/b.total).slice(0,8);
-    if(!needs.length){const p=document.createElement('p');p.textContent=progress.total?'目前沒有特別需要加強的單字，繼續保持！':'先完成一次任務，這裡就會顯示複習建議。';list.append(p);}
-    else needs.forEach(s=>{const item=document.createElement('span');item.className='review-pill';item.textContent=s.label;list.append(item);});
-  }
-  function refreshBankLabel(){ $('bankStatus').textContent=load(BANK_STORE)?`已匯入自訂題庫：${bank.stationery.length} 種文具、${bank.colors.length} 種顏色。`:`目前使用內建題庫：${bank.stationery.length} 種文具、${bank.colors.length} 種顏色。`; }
-  $('downloadBankBtn').addEventListener('click',()=>{
-    const blob=new Blob([JSON.stringify(DEFAULT_BANK,null,2)],{type:'application/json;charset=utf-8'});
-    const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='supply-detective-bank.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),500);
-  });
-  $('bankUpload').addEventListener('change',async e=>{
-    const f=e.target.files?.[0];if(!f)return;
-    try{if(f.size>120000)throw Error('題庫超過 120 KB。');const raw=JSON.parse(await f.text());bank=validateBank(raw);save(BANK_STORE,bank);refreshBankLabel();$('bankStatus').textContent+=' 匯入成功！';}
-    catch(err){$('bankStatus').textContent='匯入失敗：'+err.message;}
-    e.target.value='';
-  });
-  $('resetBankBtn').addEventListener('click',()=>{bank=DEFAULT_BANK;try{localStorage.removeItem(BANK_STORE)}catch(_){}refreshBankLabel();});
-  $('clearProgressBtn').addEventListener('click',()=>{
-    if(!confirm('確定要清除這個瀏覽器的學習紀錄嗎？'))return;
-    progress=NEW_PROGRESS();save(STORE,progress);$('clearProgressBtn').textContent='已清除紀錄';
-    setTimeout(()=>$('clearProgressBtn').textContent='清除這台裝置的學習紀錄',1800);
-  });
-  const SpeechRecognitionAPI=window.SpeechRecognition||window.webkitSpeechRecognition;
-  function stopVoice(){if(recognition){try{recognition.abort()}catch(_){}recognition=null;}const b=$('voiceBtn');if(b){b.classList.remove('listening');b.textContent='🎙 用英文回答（選用）';}}
-  $('voiceBtn').addEventListener('click',()=>{
-    if(!game||game.answered)return;
-    if(!SpeechRecognitionAPI){$('voiceStatus').textContent='瀏覽器不支援語音辨識，請直接點選圖片。';return;}
-    if(recognition){stopVoice();return;}
-    try{
-      const rec=new SpeechRecognitionAPI();recognition=rec;rec.lang='en-US';rec.interimResults=false;rec.maxAlternatives=1;
-      $('voiceBtn').classList.add('listening');$('voiceBtn').textContent='🎙 聆聽中（點我停止）';$('voiceStatus').textContent='請說出英文答案，例如 blue pen。';
-      const token=game.questionToken;
-      rec.onresult=ev=>{
-        if(!game||game.questionToken!==token||game.answered)return;
-        const heard=String(ev.results?.[0]?.[0]?.transcript||'').trim(),q=current();
-        const said=normalize(heard),target=normalize(enOf(q));
-        const ok=said===target||said.includes(` ${target} `)||said.startsWith(`${target} `)||said.endsWith(` ${target}`);
-        $('voiceStatus').textContent=ok?'語音辨識成功！':`聽到「${heard}」，如果不正確可以改用點選圖片。`;
-        if(ok){const btn=[...document.querySelectorAll('#choiceGrid .choice')].find(b=>b.dataset.answer===q.answerId);if(btn)choose(q.answerId,btn);}
-      };
-      rec.onerror=()=>{$('voiceStatus').textContent='語音辨識失敗，請確認麥克風權限或直接點選圖片。';};
-      rec.onend=()=>{if(recognition===rec)stopVoice();};rec.start();
-    }catch(_){stopVoice();$('voiceStatus').textContent='無法開啟麥克風，請直接點選圖片。';}
-  });
-  refreshBankLabel();
-})();
-
-</script>
+      <section id="teacherPage" class="page" aria-labelledby="teacherTitle"><div class="inside-heading"><span class="eyebrow">FOR TEACHERS / PROJECT REPORT</span><h1 id="teacherTitle">教師與專題設計</h1><p>從學生的學習困難出發，讓每個功能都有設計理由。</p></div>
+        <div class="teacher-grid"><article class="panel"><span class="teacher-label">01 / PROBLEM</span><h2>我們想解決什麼？</h2><p>學生可能知道字母、顏色、文具的單字，卻在聽辨與組合任務中混淆。一般答題遊戲只有對或錯，較少依錯誤提供漸進協助。</p><p class="small-fact">此為設計假設，需用前測與課堂觀察確認。</p></article><article class="panel"><span class="teacher-label">02 / THEORY</span><h2>鷹架教學 Scaffolding</h2><p>先讓學生獨立作答；需要時依序提供重聽、線索和示範。答題成功後，再逐步減少提示。</p><p class="small-fact">系統會分開記錄「首次答對」與「提示後答對」。</p></article></div>
+        <article class="panel cld-panel" id="cldPanel"><div class="panel-heading"><div><span class="teacher-label">03 / SYSTEM THINKING</span><h2>CLD 因果循環圖</h2></div><a class="plain-link" href="./cld.svg" target="_blank" rel="noopener">另開 SVG 圖 ↗</a></div><img src="./cld.svg" alt="包含 R1 成功經驗增強、R2 挫折增強，以及 B1 鷹架平衡循環的因果關係圖" class="cld-image"/><p class="small-fact">+ 表示兩個變數同向變動；− 表示反向變動。CLD 為設計假設，不代表已證實因果效果。</p></article>
+        <article class="panel"><div class="panel-heading"><div><span class="teacher-label">04 / DYNAMIC QUESTIONS</span><h2>老師可更換題庫</h2></div><button type="button" class="ghost-button compact" id="downloadBankBtn">下載題庫範本 ↓</button></div><p>除了內建的題庫與即時組合題目，也可上傳自訂 JSON 題庫。上傳後直接在這台裝置使用，不必依賴遠端資料網址。</p><div class="file-row"><label for="bankUpload" class="secondary-button file-label">📁 上傳自訂題庫</label><input id="bankUpload" type="file" accept=".json,application/json"/><button id="resetBankBtn" type="button" class="ghost-button">恢復內建題庫</button></div><div id="bankStatus" class="bank-status" role="status" aria-live="polite">目前使用內建題庫。</div></article>
+        <article class="panel"><span class="teacher-label">05 / AI & EVALUATION</span><h2>AI 技術與評估</h2><p>基礎題目由 JavaScript 判斷對錯，選用的 Gemini AI 後端可針對題目生成簡短學習提示；若未設定 AI，則明確顯示規則提示，不會假裝已使用 AI。</p><p>可評估首次答對率、提示使用次數、提示後修正率與任務完成率。沒有對照組時，不能直接宣稱 App 造成學習成效提升。</p><button type="button" id="clearProgressBtn" class="danger-outline">清除這台裝置的學習紀錄</button></article>
+      </section>
+    </main>
+    <footer class="site-footer"><span>✳ English Supply Detective</span><span>Learn at your own pace · 一點一點學會英文</span><span>Made for Grade 3</span></footer>
+  </div>
 </body>
 </html>
